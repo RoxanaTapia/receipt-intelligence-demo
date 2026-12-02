@@ -20,7 +20,7 @@ flowchart LR
 
   subgraph middle ["Plain code and hosted AI"]
     direction LR
-    Read["✍️ Claude names a category"]:::ai --> Add["➕ Plain code adds the totals"]:::code
+    Read["✍️ Hosted AI names a category"]:::ai --> Add["➕ Plain code adds the totals"]:::code
   end
 
   subgraph checked ["How every answer is checked"]
@@ -77,7 +77,7 @@ cd receipt-intelligence-demo
 cp .env.example .env
 ```
 
-Clone [receipt-intelligence-api](https://github.com/RoxanaTapia/receipt-intelligence-api) as a sibling of this repo. Compose builds the API from that folder. Set `N8N_BASIC_AUTH_PASSWORD` in `.env`. This pilot uses Claude only. Put `ANTHROPIC_API_KEY` in `.env` when you want a receipt read.
+Clone [receipt-intelligence-api](https://github.com/RoxanaTapia/receipt-intelligence-api) as a sibling of this repo. Compose builds the API from that folder. Set `N8N_BASIC_AUTH_PASSWORD` in `.env`. This pilot uses one hosted AI provider. Put the key in `.env` when you want a receipt read.
 
 ```bash
 docker compose --env-file .env -f deploy/docker-compose.yml up --build -d
