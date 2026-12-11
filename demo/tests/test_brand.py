@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 BOOKING_URL = (
     "https://calendar.google.com/calendar/appointments/schedules/"
     "AcZssZ3r5LJ7bPLsMMNRH2fcH9DkzDNTf8oA8XIg0NX9aNpoKezPGMN2Z2OTD-baqG9XoB5vfehzJnzt"
@@ -114,6 +116,26 @@ def test_operator_header_ignores_an_explicit_no(client) -> None:
     assert 'id="demo-exit" href="https://roxanatapia.dev/"' in html
     assert 'href="/invite/exit"' not in html
     assert "/ops/logout" not in html
+
+
+def test_unsaved_theme_defaults_to_light() -> None:
+    """No saved choice is light. A saved auto still follows the device."""
+    kit = Path(__file__).resolve().parents[2] / "vendor" / "demo-kit"
+    init = (kit / "theme-init.js").read_text(encoding="utf-8")
+    menu = (kit / "theme.js").read_text(encoding="utf-8")
+
+    assert "Default is light" in init
+    assert '? stored : "light"' in init
+    assert '? stored : "auto"' not in init
+    assert "(prefers-color-scheme: dark)" in init
+    assert 'fromCookie === "auto"' in init
+    assert 'var COOKIE = "rt_theme"' in init
+    assert 'var STORAGE = "theme"' in init
+    assert 'return "light";' in menu
+    assert 'return "auto";' not in menu
+    assert 'var COOKIE = "rt_theme"' in menu
+    assert 'var STORAGE = "theme"' in menu
+    assert "localStorage.setItem(STORAGE, picked)" in menu
 
 
 def test_kit_fonts_are_same_origin(client) -> None:
