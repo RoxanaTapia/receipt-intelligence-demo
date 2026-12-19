@@ -44,9 +44,8 @@ def test_home_uses_the_brand_mark_and_the_sample_limit(client) -> None:
     assert "demo currency (DC)" in html
     icon = client.get("/demo-kit/favicon.svg")
     assert icon.status_code == 200
-    assert b"#ff4d9a" in icon.content
-    assert b"#e2186c" in icon.content
-    assert b"#ff7a4a" in icon.content
+    assert b"#C23E4B" in icon.content
+    assert b"#FDF8F7" in icon.content
 
 
 def test_home_has_chips_and_extract_label(client) -> None:
@@ -204,7 +203,7 @@ def test_demo_css_includes_new_rules() -> None:
     assert ".ask-chip" in DEMO_CSS
     assert ".sample-one-click" in DEMO_CSS
     assert "--accent:" in DEMO_CSS
-    assert "#9d174d" in DEMO_CSS
+    assert "#C23E4B" in DEMO_CSS
     assert "#3d4fd8" not in DEMO_CSS
     assert "Plus Jakarta Sans" in DEMO_CSS
     assert "Inter" not in DEMO_CSS

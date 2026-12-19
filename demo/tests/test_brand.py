@@ -58,7 +58,7 @@ def test_header_uses_the_wordmark_product_and_footer(client) -> None:
     assert ".dk-exit-ops {\n  display: none;" in css
     assert 'html[data-operator="true"] .dk-exit-visitor {\n  display: none;' in css
     assert 'html[data-operator="true"] .dk-exit-ops {\n  display: inline;' in css
-    assert 'html[data-operator="true"] .dk-exit {\n  padding: 0 14px;' in css
+    assert ".dk-exit {\n  min-height: 40px;\n  padding: 0 14px;" in css
     footer = html.split('class="dk-footer-slot"', 1)[1].split("</div>", 1)[0]
     assert footer.count("<a ") == 3
     assert footer.index("Built by Roxana Tapia") < footer.index("How it's built")
@@ -143,13 +143,9 @@ def test_kit_fonts_are_same_origin(client) -> None:
     assert css.status_code == 200
     text = css.text
     assert 'url("fonts/plus-jakarta-sans-latin.woff2")' in text
-    assert 'url("fonts/bricolage-grotesque-latin.woff2")' in text
     assert "fonts.googleapis.com" not in text
     assert "fonts.gstatic.com" not in text
-    for name in (
-        "fonts/plus-jakarta-sans-latin.woff2",
-        "fonts/bricolage-grotesque-latin.woff2",
-    ):
+    for name in ("fonts/plus-jakarta-sans-latin.woff2",):
         font = client.get(f"/demo-kit/{name}")
         assert font.status_code == 200
         assert font.headers["content-type"].startswith("font/woff2")

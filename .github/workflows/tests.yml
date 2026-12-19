@@ -29,7 +29,7 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           sh vendor/demo-kit/check-hash.sh
-          test "$(cat vendor/demo-kit/VERSION)" = "1"
+          test "$(cat vendor/demo-kit/VERSION)" = "2"
 
       - name: Install dependencies
         run: pip install -r requirements-dev.txt
