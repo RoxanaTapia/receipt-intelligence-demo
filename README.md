@@ -8,10 +8,10 @@ Open a receipt, see a category on every line, and ask where the money went.
 
 ```mermaid
 flowchart LR
-  classDef data fill:#E8F5EC,stroke:#166534,color:#0F2A44
-  classDef code fill:#EEF1F5,stroke:#475569,color:#0F2A44
-  classDef ai fill:#FCE6E3,stroke:#C23E4B,color:#0F2A44
-  classDef done fill:#FFFFFF,stroke:#0F2A44,color:#0F2A44
+  classDef data fill:#E8F5EC,stroke:#166534,color:#101E40
+  classDef code fill:#EEF1F5,stroke:#525B6E,color:#101E40
+  classDef ai fill:#FCE6E3,stroke:#AA4A46,color:#101E40
+  classDef done fill:#FFFFFF,stroke:#101E40,color:#101E40
 
   subgraph from ["Where the data comes from"]
     direction LR

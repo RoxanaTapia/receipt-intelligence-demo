@@ -138,6 +138,22 @@ def test_unsaved_theme_defaults_to_light() -> None:
     assert "localStorage.setItem(STORAGE, picked)" in menu
 
 
+def test_kit_uses_the_blush_navy_tokens(client) -> None:
+    css = client.get("/demo-kit/demo-kit.css").text
+    assert "--color-accent: #101E40;" in css
+    assert "--color-cta: #101E40;" in css
+    assert "--color-mark: #101E40;" in css
+    assert "--color-eyebrow: #AA4A46;" in css
+    assert "--color-bg: #FDF8F7;" in css
+    assert "--color-tint: #FCE6E3;" in css
+    assert "#C23E4B" not in css
+    init = client.get("/demo-kit/theme-init.js").text
+    assert "#0E1629" in init
+    assert "#0E1A24" not in init
+    assert ':root[data-theme="dark"] .dk-mark' in css
+    assert "filter: brightness(0) invert(1);" in css
+
+
 def test_kit_fonts_are_same_origin(client) -> None:
     css = client.get("/demo-kit/demo-kit.css")
     assert css.status_code == 200

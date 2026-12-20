@@ -41,8 +41,8 @@ flowchart TB
     API <--> Claude
     QA --> Caddy
 
-    classDef default fill:#FFFFFF,stroke:#475569,stroke-width:1.5px,color:#0F2A44
-    classDef header fill:#FCE6E3,stroke:#C23E4B,stroke-width:2px,color:#0F2A44
+    classDef default fill:#FFFFFF,stroke:#525B6E,stroke-width:1.5px,color:#101E40
+    classDef header fill:#FCE6E3,stroke:#AA4A46,stroke-width:2px,color:#101E40
     class User header
     class Caddy,Upload,QA,n8n,API,Disk,Claude default
 ```
