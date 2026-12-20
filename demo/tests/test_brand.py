@@ -144,6 +144,7 @@ def test_kit_uses_the_blush_navy_tokens(client) -> None:
     assert "--color-cta: #101E40;" in css
     assert "--color-mark: #101E40;" in css
     assert "--color-eyebrow: #AA4A46;" in css
+    assert ".dk-wordmark-dev {\n  color: var(--color-eyebrow);" in css
     assert "--color-bg: #FDF8F7;" in css
     assert "--color-tint: #FCE6E3;" in css
     assert "#C23E4B" not in css
