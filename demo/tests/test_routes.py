@@ -40,11 +40,11 @@ def test_home_uses_the_brand_mark_and_the_sample_limit(client) -> None:
     assert "fonts.googleapis.com" not in html
     assert "fonts.gstatic.com" not in html
     assert (
-        "No more typing up invoices. Upload receipts and invoices and get vendor, "
-        "date, line items and categories back as a clean table, with every total "
-        "checked in code."
+        "Upload receipts and invoices and get vendor, date, line items and "
+        "categories back as a clean table, with every total checked in code."
     ) in html
     assert "No more typing up invoices." in html
+    assert "No more typing up invoices. Upload receipts" not in html
     assert "sample data" in html
     assert "demo currency (DC)" in html
     assert "receipt-tour-story.jpg" in html
@@ -238,6 +238,9 @@ def test_demo_css_includes_new_rules() -> None:
     assert "object-fit: cover" in DEMO_CSS
     assert ".dk-exit {\n  display: inline-flex;" in DEMO_CSS
     assert "max-width: 9.75rem" in DEMO_CSS
+    assert "min-width: 36px" in DEMO_CSS
+    assert "min-height: 36px" in DEMO_CSS
+    assert "font-size: 13px" in DEMO_CSS
     assert ".answer-slot" in DEMO_CSS
     assert ".just-added" in DEMO_CSS
     assert "#live-ingest" in DEMO_CSS
@@ -454,6 +457,11 @@ def test_german_toggle_and_missing_de_route(client) -> None:
     html = client.get("/?lang=de").text
     assert 'lang="de"' in html
     assert "Schluss mit dem Abtippen von Rechnungen." in html
+    assert (
+        "Belege und Rechnungen hochladen und Lieferant, Datum, Positionen und "
+        "Kategorien als saubere Tabelle zurückbekommen, jede Summe im Code geprüft."
+    ) in html
+    assert "Schluss mit dem Abtippen von Rechnungen. Belege" not in html
     assert "Portfolio-Demo · fiktives Unternehmen · Beispieldaten" in html
     assert "Jede Summe wird im Code nachgerechnet, damit die Zahlen stimmen." in html
     assert "Möchten Sie das für Ihren Ablauf?" not in html

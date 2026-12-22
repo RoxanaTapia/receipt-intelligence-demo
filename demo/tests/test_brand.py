@@ -98,6 +98,9 @@ def test_end_card_book_a_call_opens_the_booking_page(client) -> None:
     export = end.split('class="export-actions"', 1)[1].split('class="convert-cta"', 1)[0]
     assert "Book a call" not in export
     assert export.count("<a ") == 2
+    assert export.count('class="btn-secondary"') == 2
+    assert 'class="btn"' not in export
+    assert end.count('class="btn"') == 1
     assert html.count(BOOKING_LINK) == 2
     assert 'href="https://roxanatapia.dev/">Book a call</a>' not in html
     assert "Exit demo" not in html

@@ -19,9 +19,8 @@ COPY: dict[str, dict[str, str]] = {
         "hero_kicker": "Receipts and invoices",
         "hero_title": "No more typing up invoices.",
         "hero_lede": (
-            "No more typing up invoices. Upload receipts and invoices and get vendor, "
-            "date, line items and categories back as a clean table, with every total "
-            "checked in code."
+            "Upload receipts and invoices and get vendor, date, line items and "
+            "categories back as a clean table, with every total checked in code."
         ),
         "totals_checked": "Every total is recalculated in code, so the numbers add up.",
         "tech_heading": "Tech",
@@ -41,9 +40,8 @@ COPY: dict[str, dict[str, str]] = {
         "hero_kicker": "Belege und Rechnungen",
         "hero_title": "Schluss mit dem Abtippen von Rechnungen.",
         "hero_lede": (
-            "Schluss mit dem Abtippen von Rechnungen. Belege hochladen und Lieferant, "
-            "Datum, Positionen und Kategorien als saubere Tabelle zurückbekommen, "
-            "jede Summe im Code geprüft."
+            "Belege und Rechnungen hochladen und Lieferant, Datum, Positionen und "
+            "Kategorien als saubere Tabelle zurückbekommen, jede Summe im Code geprüft."
         ),
         "totals_checked": ("Jede Summe wird im Code nachgerechnet, damit die Zahlen stimmen."),
         "tech_heading": "Technik",
