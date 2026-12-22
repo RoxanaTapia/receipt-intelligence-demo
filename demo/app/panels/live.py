@@ -45,16 +45,21 @@ def line_item_count(receipt: dict[str, Any] | None) -> int:
     return sum(1 for item in items if isinstance(item, dict))
 
 
-def format_read_summary(item_count: int, seconds: float | None) -> str:
+def format_read_summary(item_count: int, seconds: float | None, lang: str = "en") -> str:
     """Short extract status: item count and the measured wait, to 0.1s."""
-    noun = "item" if item_count == 1 else "items"
+    from app.domain.copy import page_copy
+
+    copy = page_copy(lang)
+    noun = copy["item_one"] if item_count == 1 else copy["item_many"]
     if seconds is None:
         return f"{item_count} {noun}"
     return f"{item_count} {noun} · {max(0.0, seconds):.1f}s"
 
 
-def format_answer_time(seconds: float | None) -> str:
+def format_answer_time(seconds: float | None, lang: str = "en") -> str:
     """Live answer time, measured around the question, to 0.1s."""
+    from app.domain.copy import page_copy
+
     if seconds is None:
         return ""
-    return f"Answered in {max(0.0, seconds):.1f}s"
+    return f"{page_copy(lang)['answered_in']} {max(0.0, seconds):.1f}s"

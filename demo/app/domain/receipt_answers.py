@@ -56,11 +56,27 @@ _SPEND_TOTAL = re.compile(
 )
 
 
-def short_date(value: str) -> str:
+def short_date(value: str, lang: str = "en") -> str:
     """``2026-08-15`` → ``Aug 15`` — compact, no year."""
     parsed = _parse_date(value)
     if parsed is None:
         return value
+    if lang == "de":
+        months = (
+            "Jan.",
+            "Feb.",
+            "März",
+            "Apr.",
+            "Mai",
+            "Juni",
+            "Juli",
+            "Aug.",
+            "Sept.",
+            "Okt.",
+            "Nov.",
+            "Dez.",
+        )
+        return f"{parsed.day}. {months[parsed.month - 1]}"
     return f"{parsed.strftime('%b')} {parsed.day}"
 
 
@@ -125,6 +141,7 @@ def case_view(
     question: str,
     receipts: list[dict[str, Any]],
     current: dict[str, Any] | None = None,
+    lang: str = "en",
 ) -> CaseView | None:
     """Same answer as the sentence, plus the figure, bars, and cited lines.
 
@@ -148,8 +165,8 @@ def case_view(
     if _is_per_category(question):
         rows, count, amount = _category_rows(in_month)
         return CaseView(
-            text=_per_category_answer(in_month, month_name),
-            source=_source_line(in_month, receipts, single),
+            text=_per_category_answer(in_month, month_name, lang),
+            source=_source_line(in_month, receipts, single, lang),
             amount=amount if count else None,
             line_count=count,
             categories=rows,
@@ -169,8 +186,9 @@ def case_view(
             month_name=month_name,
             single=ranked_single,
             category=category,
+            lang=lang,
         )
-        source = _source_line(pool, receipts, ranked_single)
+        source = _source_line(pool, receipts, ranked_single, lang)
         if not records:
             return CaseView(text=text, source=source)
         target = max(record["price"] for record in records)
@@ -194,8 +212,8 @@ def case_view(
             prices = {match["price"] for match in matches}
             amount = matches[0]["price"] if len(prices) == 1 else None
             return CaseView(
-                text=_named_item_answer(matches),
-                source=_named_item_source(matches, in_month, receipts, single),
+                text=_named_item_answer(matches, lang),
+                source=_named_item_source(matches, in_month, receipts, single, lang),
                 amount=amount,
                 line_count=len(matches),
                 cited=[str(matches[0]["description"])],
@@ -203,8 +221,12 @@ def case_view(
         # No visible line was named. A category, or a bare total, keeps going.
         if _named_category(question) is None and _SPEND_TOTAL.search(question) is None:
             return CaseView(
-                text="I couldn't find that item on these receipts.",
-                source=_source_line(in_month, receipts, single),
+                text=(
+                    "Diese Position finde ich auf diesen Belegen nicht."
+                    if lang == "de"
+                    else "I couldn't find that item on these receipts."
+                ),
+                source=_source_line(in_month, receipts, single, lang),
             )
 
     category = _named_category(question)
@@ -214,8 +236,8 @@ def case_view(
         cited = _descriptions(in_month, category)
         amount = named[0]["amount"] if named else 0.0
         return CaseView(
-            text=_category_answer(category, in_month, month_name, single),
-            source=_source_line(in_month, receipts, single),
+            text=_category_answer(category, in_month, month_name, single, lang),
+            source=_source_line(in_month, receipts, single, lang),
             amount=amount if cited else None,
             line_count=len(cited),
             categories=named,
@@ -225,8 +247,8 @@ def case_view(
     if _is_total_question(question):
         rows, count, amount = _category_rows(in_month)
         return CaseView(
-            text=_total_answer(in_month, month_name, single),
-            source=_source_line(in_month, receipts, single),
+            text=_total_answer(in_month, month_name, single, lang),
+            source=_source_line(in_month, receipts, single, lang),
             amount=amount if count else None,
             line_count=count,
             categories=rows,
@@ -235,11 +257,27 @@ def case_view(
     return None
 
 
-def story_date(value: str) -> str:
+def story_date(value: str, lang: str = "en") -> str:
     """``2026-08-15`` → ``15 Aug 2026`` for the receipt cards."""
     parsed = _parse_date(value)
     if parsed is None:
         return value
+    if lang == "de":
+        months = (
+            "Jan.",
+            "Feb.",
+            "März",
+            "Apr.",
+            "Mai",
+            "Juni",
+            "Juli",
+            "Aug.",
+            "Sept.",
+            "Okt.",
+            "Nov.",
+            "Dez.",
+        )
+        return f"{parsed.day}. {months[parsed.month - 1]} {parsed.year}"
     return f"{parsed.day} {parsed.strftime('%b')} {parsed.year}"
 
 
@@ -361,31 +399,55 @@ def _source_line(
     used: list[dict[str, Any]],
     catalog: list[dict[str, Any]],
     single: bool,
+    lang: str = "en",
 ) -> str:
     """Short card footer — one receipt, or the whole Your receipts count."""
+    from app.domain.copy import page_copy
+
+    copy = page_copy(lang)
     if single or len(catalog) <= 1:
         receipt = used[0] if used else (catalog[0] if catalog else {})
         label = merchant_name(receipt)
         raw_date = str(receipt.get("date") or "").strip()
         if raw_date:
-            return f"From {label}, {short_date(raw_date)}"
-        return f"From {label}"
-    return f"Across your {len(catalog)} receipts"
+            return copy["from_receipt"].format(merchant=label, when=short_date(raw_date, lang))
+        return copy["from_merchant"].format(merchant=label)
+    return copy["across_receipts"].format(count=len(catalog))
 
 
-def _per_category_answer(receipts: list[dict[str, Any]], month_name: str | None) -> str:
+def _month_phrase(month_name: str | None, lang: str) -> str:
+    if not month_name:
+        return ""
+    if lang == "de":
+        return f" im {month_name}"
+    return f" in {month_name}"
+
+
+def _per_category_answer(
+    receipts: list[dict[str, Any]], month_name: str | None, lang: str = "en"
+) -> str:
+    from app.domain.copy import category_label
+
     totals: dict[str, float] = {}
     for receipt in receipts:
         for name, amount in category_totals(receipt).items():
             totals[name] = round(totals.get(name, 0.0) + amount, 2)
+    when = _month_phrase(month_name, lang)
     if not totals:
-        when = f" in {month_name}" if month_name else ""
+        if lang == "de":
+            return f"Keine kategorisierten Ausgaben{when} auf diesen Belegen."
         return f"No categorized spending{when} on these receipts."
     order = [name for name in ("food", "drinks", "household", "snacks") if name in totals]
     extras = [name for name in sorted(totals) if name not in order]
+    if lang == "de":
+        parts = [
+            f"{format_money(totals[name])} für {category_label(name, lang)}"
+            for name in [*order, *extras]
+        ]
+        spent = _join_parts(parts, lang)
+        return f"Sie haben {spent}{when} ausgegeben."
     parts = [f"{format_money(totals[name])} on {name}" for name in [*order, *extras]]
     spent = _join_parts(parts)
-    when = f" in {month_name}" if month_name else ""
     return f"You spent {spent}{when}."
 
 
@@ -394,7 +456,10 @@ def _category_answer(
     receipts: list[dict[str, Any]],
     month_name: str | None,
     single: bool,
+    lang: str = "en",
 ) -> str:
+    from app.domain.copy import category_label, page_copy
+
     items: list[str] = []
     total = 0.0
     merchants: list[str] = []
@@ -409,13 +474,27 @@ def _category_answer(
         amount = round(sum(float(item.get("price") or 0) for item in lines), 2)
         total = round(total + amount, 2)
         merchants.append(merchant_name(receipt))
-        items.extend(str(item.get("description") or "").strip() or "item" for item in lines)
-    when = f" in {month_name}" if month_name else ""
+        fallback = page_copy(lang)["item_one"]
+        items.extend(str(item.get("description") or "").strip() or fallback for item in lines)
+    when = _month_phrase(month_name, lang)
+    label = category_label(category, lang)
     if total <= 0:
+        if lang == "de":
+            if single:
+                return f"Keine {label} auf diesem Beleg{when}."
+            return f"Keine {label}{when} über Ihre Belege."
         if single:
             return f"No {category} on this receipt{when}."
         return f"No {category}{when} across your receipts."
     money = format_money(total)
+    if lang == "de":
+        if single:
+            return (
+                f"Sie haben {money} für {label} auf diesem Beleg{when} ausgegeben "
+                f"({_item_phrase(items, lang)})."
+            )
+        named = f" ({_join_names(merchants, lang)})" if merchants else ""
+        return f"Sie haben {money} für {label}{when} ausgegeben{named}."
     if single:
         return f"You spent {money} on {category} on this receipt{when} ({_item_phrase(items)})."
     named = f" ({_join_names(merchants)})" if merchants else ""
@@ -426,12 +505,17 @@ def _total_answer(
     receipts: list[dict[str, Any]],
     month_name: str | None,
     single: bool,
+    lang: str = "en",
 ) -> str:
     total = 0.0
     for receipt in receipts:
         total = round(total + _receipt_total(receipt), 2)
     money = format_money(total)
-    when = f" in {month_name}" if month_name else ""
+    when = _month_phrase(month_name, lang)
+    if lang == "de":
+        if single:
+            return f"Sie haben {money} auf diesem Beleg{when} ausgegeben."
+        return f"Sie haben {money}{when} ausgegeben."
     if single:
         return f"You spent {money} on this receipt{when}."
     return f"You spent {money}{when}."
@@ -510,9 +594,16 @@ def _ranked_item_answer(
     month_name: str | None,
     single: bool,
     category: str | None,
+    lang: str = "en",
 ) -> str:
+    from app.domain.copy import category_label
+
+    when = _month_phrase(month_name, lang)
     if not records:
-        when = f" in {month_name}" if month_name else ""
+        if lang == "de":
+            where = "auf diesem Beleg" if single else "auf diesen Belegen"
+            what = f"{category_label(category, lang)}-Positionen" if category else "Positionen"
+            return f"Keine {what}{when} {where}."
         where = "on this receipt" if single else "on these receipts"
         what = f"{category} items" if category else "line items"
         return f"No {what}{when} {where}."
@@ -529,6 +620,16 @@ def _ranked_item_answer(
             continue
         seen.add(key)
         winners.append(record)
+    if lang == "de":
+        label = "teuerste" if rank == "most" else "günstigste"
+        if len(winners) == 1:
+            winner = winners[0]
+            return (
+                f"Die {label} Position war {winner['description']}, "
+                f"{format_money(winner['price'])}."
+            )
+        parts = [f"{winner['description']}, {format_money(winner['price'])}" for winner in winners]
+        return f"Die {label}n Positionen waren {_join_parts(parts, lang)}."
     label = "most expensive" if rank == "most" else "least expensive"
     if len(winners) == 1:
         winner = winners[0]
@@ -568,7 +669,7 @@ def _matching_items(question: str, receipts: list[dict[str, Any]]) -> list[dict[
     return [record for record in records if _norm(record["description"]) == best[1]]
 
 
-def _named_item_answer(matches: list[dict[str, Any]]) -> str:
+def _named_item_answer(matches: list[dict[str, Any]], lang: str = "en") -> str:
     name = str(matches[0]["description"])
     prices = {match["price"] for match in matches}
     merchants: list[str] = []
@@ -581,6 +682,10 @@ def _named_item_answer(matches: list[dict[str, Any]]) -> str:
         merchants.append(merchant)
     if len(prices) == 1:
         money = format_money(matches[0]["price"])
+        if lang == "de":
+            if len(merchants) == 1:
+                return f"{name} hat {money} gekostet."
+            return f"{name} hat {money} gekostet ({_join_names(merchants, lang)})."
         if len(merchants) == 1:
             return f"{name} cost {money}."
         return f"{name} cost {money} ({_join_names(merchants)})."
@@ -591,7 +696,12 @@ def _named_item_answer(matches: list[dict[str, Any]]) -> str:
         if key in seen_prices:
             continue
         seen_prices.add(key)
-        parts.append(f"{format_money(match['price'])} at {match['merchant']}")
+        if lang == "de":
+            parts.append(f"{format_money(match['price'])} bei {match['merchant']}")
+        else:
+            parts.append(f"{format_money(match['price'])} at {match['merchant']}")
+    if lang == "de":
+        return f"{name} hat {_join_parts(parts, lang)} gekostet."
     return f"{name} cost {_join_parts(parts)}."
 
 
@@ -600,11 +710,12 @@ def _named_item_source(
     used: list[dict[str, Any]],
     catalog: list[dict[str, Any]],
     single: bool,
+    lang: str = "en",
 ) -> str:
     merchants = {match["merchant"] for match in matches}
     if single or len(merchants) == 1:
-        return _source_line([matches[0]["receipt"]], catalog, True)
-    return _source_line(used, catalog, False)
+        return _source_line([matches[0]["receipt"]], catalog, True, lang)
+    return _source_line(used, catalog, False, lang)
 
 
 def _named_category(question: str) -> str | None:
@@ -639,29 +750,32 @@ def _lines(receipt: dict[str, Any]) -> list[dict[str, Any]]:
     return [item for item in items if isinstance(item, dict)]
 
 
-def _item_phrase(items: list[str]) -> str:
+def _item_phrase(items: list[str], lang: str = "en") -> str:
     names = [name for name in items if name]
     if not names:
-        return "no line items"
+        return "keine Positionen" if lang == "de" else "no line items"
+    if lang == "de":
+        if len(names) == 1:
+            return f"1 Position: {names[0]}"
+        return f"{len(names)} Positionen: {_join_names(names, lang)}"
     if len(names) == 1:
         return f"1 item: {names[0]}"
     return f"{len(names)} items: {_join_names(names)}"
 
 
-def _join_names(names: list[str]) -> str:
+def _join_names(names: list[str], lang: str = "en") -> str:
+    joiner = "und" if lang == "de" else "and"
     if len(names) <= 1:
         return names[0] if names else ""
     if len(names) == 2:
-        return f"{names[0]} and {names[1]}"
+        return f"{names[0]} {joiner} {names[1]}"
+    if lang == "de":
+        return f"{', '.join(names[:-1])} und {names[-1]}"
     return f"{', '.join(names[:-1])}, and {names[-1]}"
 
 
-def _join_parts(parts: list[str]) -> str:
-    if len(parts) <= 1:
-        return parts[0] if parts else ""
-    if len(parts) == 2:
-        return f"{parts[0]} and {parts[1]}"
-    return f"{', '.join(parts[:-1])}, and {parts[-1]}"
+def _join_parts(parts: list[str], lang: str = "en") -> str:
+    return _join_names(parts, lang)
 
 
 def _parse_date(value: str) -> date | None:

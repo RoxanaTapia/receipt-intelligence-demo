@@ -237,9 +237,9 @@ def test_demo_css_includes_new_rules() -> None:
     assert "--shadow: 0 1px 2px" not in DEMO_CSS
     assert "object-fit: cover" in DEMO_CSS
     assert ".dk-exit {\n  display: inline-flex;" in DEMO_CSS
-    assert "max-width: 9.75rem" in DEMO_CSS
-    assert "min-width: 36px" in DEMO_CSS
-    assert "min-height: 36px" in DEMO_CSS
+    assert "min-width: 44px" in DEMO_CSS
+    assert "min-height: 44px" in DEMO_CSS
+    assert "max-width: 9.75rem" not in DEMO_CSS
     assert "font-size: 13px" in DEMO_CSS
     assert ".answer-slot" in DEMO_CSS
     assert ".just-added" in DEMO_CSS
@@ -464,6 +464,25 @@ def test_german_toggle_and_missing_de_route(client) -> None:
     assert "Schluss mit dem Abtippen von Rechnungen. Belege" not in html
     assert "Portfolio-Demo · fiktives Unternehmen · Beispieldaten" in html
     assert "Jede Summe wird im Code nachgerechnet, damit die Zahlen stimmen." in html
+    assert "Zum Inhalt" in html
+    assert "Zurück zum Portfolio" in html
+    assert "Skip to content" not in html
+    assert "Back to portfolio" not in html
+    assert "Frage antippen. Jede Summe wird im Code nachgerechnet" in html
+    assert "Tap a question." not in html
+    assert "Wohin ist der August verschwunden?" in html
+    assert "August-Belege" in html
+    assert "Fragen zum August" in html
+    assert "Snacks im August" in html
+    assert "Ausgaben nach Kategorie" in html
+    assert "Teuerste Position" in html
+    assert "Diesen Beleg lesen" in html
+    assert ">Neu<" in html
+    assert "Beispieldaten" in html
+    assert "Gehostete KI-API" in html
+    assert "Hosted AI API" not in html
+    assert "Hier finden Sie mich" in html
+    assert "Senior AI Engineer · KI-Lösungen für Dokumente · Ex-Zalando · M.Sc. TU Berlin" in html
     assert "Möchten Sie das für Ihren Ablauf?" not in html
     german_ask = client.post(
         "/ask",
@@ -472,11 +491,21 @@ def test_german_toggle_and_missing_de_route(client) -> None:
     assert 'lang="de"' in german_ask
     assert "Möchten Sie das für Ihren Ablauf?" in german_ask
     assert "Gespräch buchen" in german_ask
+    assert "Mitnehmen" in german_ask
+    assert "Als Tabelle herunterladen" in german_ask
+    assert "CSV herunterladen" in german_ask
+    assert "Sie haben 3.50 DC für Snacks im August ausgegeben" in german_ask
+    assert "Wie viel habe ich im August für Snacks ausgegeben?" in german_ask
+    assert "Über Ihre 3 Belege" in german_ask
+    assert "Beantwortet in" in german_ask
     missing = client.get("/de", follow_redirects=False)
     assert missing.status_code == 404
     back = client.get("/?lang=en").text
     assert 'lang="en"' in back
     assert "No more typing up invoices." in back
+    assert "Skip to content" in back
+    assert "Back to portfolio" in back
+    assert "Find me on" in back
 
 
 def test_visitor_post_cannot_open_the_upload(client) -> None:

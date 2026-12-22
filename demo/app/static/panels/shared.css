@@ -325,6 +325,7 @@ tfoot td {
 .dk-exit {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   color: var(--ink);
   font-weight: 650;
   text-decoration: none;
@@ -346,8 +347,8 @@ tfoot td {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 36px;
-  min-height: 36px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0 8px;
   border-radius: 999px;
   color: var(--muted);
@@ -374,18 +375,19 @@ tfoot td {
 
 @media (max-width: 520px) {
   .lang-toggle {
-    min-height: 36px;
+    min-height: 44px;
     gap: 2px;
   }
 
   .lang-toggle a {
-    min-width: 36px;
-    min-height: 36px;
+    min-width: 44px;
+    min-height: 44px;
     padding: 0 4px;
     font-size: 13px;
   }
 
   .dk-exit {
+    min-height: 44px;
     font-size: 12px;
   }
 }

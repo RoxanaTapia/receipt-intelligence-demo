@@ -14,6 +14,7 @@ import time
 from fastapi import APIRouter, File, Form, Request, UploadFile
 from fastapi.responses import HTMLResponse
 
+from app.domain.copy import page_copy, resolve_lang
 from app.domain.sample import SAMPLE_ID, validate_demo_sample
 from app.panels.page import parse_posted_step, render_page
 from app.routes.helpers import (
@@ -25,7 +26,7 @@ from app.routes.helpers import (
 )
 from app.services import clients
 from app.services.ingest import N8nIngestError
-from app.services.usage import LIMIT_MESSAGE, allow_sample_read
+from app.services.usage import allow_sample_read
 
 router = APIRouter()
 
@@ -128,7 +129,7 @@ async def ingest(
             request,
             example=example or None,
             question=kept_question,
-            live_error="Upload is for an operator session.",
+            live_error=page_copy(resolve_lang(request))["upload_operator"],
             window_start=window_start,
             window_end=window_end,
             preserve_step=kept_step,
@@ -189,7 +190,7 @@ def ingest_sample(
             request,
             example=example or None,
             question=kept_question,
-            live_error=LIMIT_MESSAGE,
+            live_error=page_copy(resolve_lang(request))["ask_limit"],
             window_start=window_start,
             window_end=window_end,
             preserve_step=kept_step,
