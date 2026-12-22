@@ -137,9 +137,9 @@ COPY: dict[str, dict[str, str]] = {
         ),
         "case_note": (
             "Wohin ist der August verschwunden? Corner Studio ist ein fiktives Studio. "
-            "Jede Zahl ist Beispieldaten, in Demo-Währung (DC)."
+            "Alle Zahlen sind Beispieldaten, in Demo-Währung (DC)."
         ),
-        "flow_label": "Fallschritte",
+        "flow_label": "Schritte",
         "step_receipts": "August-Belege",
         "step_read": "Lesen",
         "step_ask": "Fragen",
@@ -152,11 +152,11 @@ COPY: dict[str, dict[str, str]] = {
         "status_new": "Neu",
         "status_added": "Gerade hinzugefügt",
         "sample_data": "Beispieldaten",
-        "card_wait": "Beispieldaten. Keine Zahl, bis er gelesen ist.",
+        "card_wait": "Beispieldaten. Noch keine Zahl, bis der Beleg gelesen ist.",
         "read_receipt": "Diesen Beleg lesen",
         "reading_receipt": "Dieser Beleg wird gelesen…",
         "sample_missing": "Die Beispiel-PDF fehlt im Container",
-        "upload_or": "Oder laden Sie",
+        "upload_or": "Oder hochladen:",
         "download_sample": "Beispiel herunterladen",
         "download_named": "Herunterladen",
         "upload_same": "Dieselbe Datei hochladen",
@@ -191,7 +191,7 @@ COPY: dict[str, dict[str, str]] = {
         "end_prompt": "Möchten Sie das für Ihren Ablauf?",
         "book_call": "Gespräch buchen",
         "lang_label": "Sprache",
-        "find_me": "Hier finden Sie mich",
+        "find_me": "Finden Sie mich auf",
         "footer_role": (
             "Senior AI Engineer · KI-Lösungen für Dokumente · Ex-Zalando · M.Sc. TU Berlin"
         ),
@@ -209,7 +209,7 @@ COPY: dict[str, dict[str, str]] = {
             "Bitte versuchen Sie es später erneut, oder buchen Sie ein kurzes Gespräch."
         ),
         "upload_operator": "Der Upload ist nur für eine Betreiber-Sitzung.",
-        "across_receipts": "Über Ihre {count} Belege",
+        "across_receipts": "Aus Ihren {count} Belegen",
         "from_receipt": "Von {merchant}, {when}",
         "from_merchant": "Von {merchant}",
     },
@@ -263,7 +263,7 @@ _QUESTION_DISPLAY = {
     },
     "How much did I spend per category?": {
         "en": "How much did I spend per category?",
-        "de": "Wie viel habe ich nach Kategorie ausgegeben?",
+        "de": "Wie viel habe ich pro Kategorie ausgegeben?",
     },
     "What was the most expensive item?": {
         "en": "What was the most expensive item?",

@@ -419,10 +419,12 @@ tr.dk-source td {
   flex: 0 0 auto;
 }
 
-.find-link:hover {
+.dk-footer-slot .find-link:hover,
+.dk-footer-slot .find-link:focus-visible {
   color: var(--color-eyebrow, #AA4A46);
 }
 
-:root[data-theme="dark"] .find-link:hover {
+:root[data-theme="dark"] .dk-footer-slot .find-link:hover,
+:root[data-theme="dark"] .dk-footer-slot .find-link:focus-visible {
   color: var(--color-coral, #F4B6AA);
 }

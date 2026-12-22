@@ -239,6 +239,8 @@ def test_demo_css_includes_new_rules() -> None:
     assert ".dk-exit {\n  display: inline-flex;" in DEMO_CSS
     assert "min-width: 44px" in DEMO_CSS
     assert "min-height: 44px" in DEMO_CSS
+    assert ".dk-footer-slot .find-link:focus-visible" in DEMO_CSS
+    assert ".dk-footer-slot .find-link:hover" in DEMO_CSS
     assert "max-width: 9.75rem" not in DEMO_CSS
     assert "font-size: 13px" in DEMO_CSS
     assert ".answer-slot" in DEMO_CSS
@@ -471,6 +473,9 @@ def test_german_toggle_and_missing_de_route(client) -> None:
     assert "Frage antippen. Jede Summe wird im Code nachgerechnet" in html
     assert "Tap a question." not in html
     assert "Wohin ist der August verschwunden?" in html
+    assert "Alle Zahlen sind Beispieldaten, in Demo-Währung (DC)." in html
+    assert "Schritte" in html
+    assert "Beispieldaten. Noch keine Zahl, bis der Beleg gelesen ist." in html
     assert "August-Belege" in html
     assert "Fragen zum August" in html
     assert "Snacks im August" in html
@@ -481,7 +486,7 @@ def test_german_toggle_and_missing_de_route(client) -> None:
     assert "Beispieldaten" in html
     assert "Gehostete KI-API" in html
     assert "Hosted AI API" not in html
-    assert "Hier finden Sie mich" in html
+    assert "Finden Sie mich auf" in html
     assert "Senior AI Engineer · KI-Lösungen für Dokumente · Ex-Zalando · M.Sc. TU Berlin" in html
     assert "Möchten Sie das für Ihren Ablauf?" not in html
     german_ask = client.post(
@@ -496,7 +501,7 @@ def test_german_toggle_and_missing_de_route(client) -> None:
     assert "CSV herunterladen" in german_ask
     assert "Sie haben 3.50 DC für Snacks im August ausgegeben" in german_ask
     assert "Wie viel habe ich im August für Snacks ausgegeben?" in german_ask
-    assert "Über Ihre 3 Belege" in german_ask
+    assert "Aus Ihren 3 Belegen" in german_ask
     assert "Beantwortet in" in german_ask
     missing = client.get("/de", follow_redirects=False)
     assert missing.status_code == 404
