@@ -10,7 +10,9 @@ from __future__ import annotations
 import importlib
 
 import pytest
-from app import main
+from app import main, settings
+from app.routes.helpers import home_redirect
+from app.services import clients
 from fastapi.testclient import TestClient
 
 _GET_REDIRECTS = ("/ask", "/ingest", "/ingest-sample", "/live-import/delete")
@@ -31,12 +33,14 @@ def client_under_app(monkeypatch: pytest.MonkeyPatch, tmp_path):
     """Rebuild the app the way production starts: ROOT_PATH=/app."""
     monkeypatch.setenv("ROOT_PATH", "/app")
     try:
+        importlib.reload(settings)
         reloaded = importlib.reload(main)
-        monkeypatch.setattr(reloaded, "api", _QuietApi())
-        monkeypatch.setattr(reloaded, "RECEIPT_DATA_PATH", tmp_path)
+        monkeypatch.setattr(clients, "api", _QuietApi())
+        monkeypatch.setattr(settings, "RECEIPT_DATA_PATH", tmp_path)
         yield TestClient(reloaded.app)
     finally:
         monkeypatch.delenv("ROOT_PATH", raising=False)
+        importlib.reload(settings)
         importlib.reload(main)
 
 
@@ -65,7 +69,7 @@ def test_kit_and_static_files_load_under_the_app_prefix(client_under_app: TestCl
         assert redirect.status_code == 303
         assert redirect.headers["location"] == "/app/"
 
-    home = main._home_redirect(start="2026-07-01", end="2026-08-31", example="lumen")
+    home = home_redirect(start="2026-07-01", end="2026-08-31", example="lumen")
     assert home.status_code == 303
     location = home.headers["location"]
     assert location.startswith("/app/?")

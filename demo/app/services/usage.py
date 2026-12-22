@@ -18,7 +18,7 @@ from pathlib import Path
 
 from fastapi import Request
 
-from app.session import session_id
+from app.services.session import session_id
 
 log = logging.getLogger(__name__)
 
@@ -82,7 +82,13 @@ def visitor_key(request: Request) -> str:
 
 
 def allow_model_question(request: Request) -> bool:
-    """Record one model question, or refuse when the visitor or the day is full."""
+    """Record one model question, or refuse when the visitor or the day is full.
+
+    Story: a question the page cannot answer from its receipts uses the allowance.
+    Steps:
+        1. Identify the visitor.
+        2. Reserve one hourly and daily slot, or refuse.
+    """
     return _reserve(
         kind="ai_question",
         visitor=visitor_key(request),
@@ -98,7 +104,13 @@ def allow_model_question(request: Request) -> bool:
 
 
 def allow_sample_read(request: Request) -> bool:
-    """Record one sample read, or refuse when the visitor or the day is full."""
+    """Record one sample read, or refuse when the visitor or the day is full.
+
+    Story: a new read of the sample receipt uses the allowance.
+    Steps:
+        1. Identify the visitor.
+        2. Reserve one hourly and daily slot, or refuse.
+    """
     return _reserve(
         kind="sample_read",
         visitor=visitor_key(request),
@@ -115,9 +127,9 @@ def allow_sample_read(request: Request) -> bool:
 
 def usage_db_path() -> Path:
     """Database file beside the receipt JSON. The catalog only reads ``*.json``."""
-    from app.main import RECEIPT_DATA_PATH
+    from app import settings
 
-    return RECEIPT_DATA_PATH / _USAGE_DB_NAME
+    return settings.RECEIPT_DATA_PATH / _USAGE_DB_NAME
 
 
 def _reserve(*, kind: str, visitor: str, per_hour: int, per_day: int) -> bool:

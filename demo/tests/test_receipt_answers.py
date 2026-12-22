@@ -6,15 +6,15 @@ import json
 from pathlib import Path
 
 import pytest
-from app.live_panel import format_read_summary
-from app.receipt_answers import (
+from app.domain.receipt_answers import (
     answer_visible_question,
     catalog_payloads,
     category_totals,
     receipt_list_rows,
     short_date,
 )
-from app.sample_receipt import receipt_payload
+from app.domain.sample_receipt import receipt_payload
+from app.panels.live import format_read_summary
 
 SEED_DIR = Path(__file__).resolve().parents[1] / "seed"
 
@@ -277,7 +277,7 @@ def test_how_much_for_a_category_stays_a_category_total() -> None:
 
 
 def test_case_view_counts_the_august_snack_lines() -> None:
-    from app.receipt_answers import case_view
+    from app.domain.receipt_answers import case_view
 
     seeds = case_view("How much did I spend on snacks in August?", _seed_receipts())
     assert seeds is not None

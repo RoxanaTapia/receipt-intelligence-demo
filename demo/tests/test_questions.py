@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from app.questions import (
+from app.domain.questions import (
     SUGGESTED_QUESTIONS,
     apply_demo_window,
     enrich_question_months,

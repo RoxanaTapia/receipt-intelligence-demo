@@ -7,7 +7,7 @@ Run from repo root or demo/:
 
 Writes ``demo/samples/sample-supermarket-receipt.pdf`` with frozen metadata
 so the SHA-256 stays stable. Then copy the printed hash into
-``demo/app/sample.py`` (``SAMPLE_SHA256``).
+``demo/app/domain/sample.py`` (``SAMPLE_SHA256``).
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ from reportlab.pdfgen import canvas
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from app.sample_receipt import (  # noqa: E402
+from app.domain.sample_receipt import (  # noqa: E402
     ADDRESS_LINES,
     CURRENCY,
     DATE,

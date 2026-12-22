@@ -7,9 +7,10 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
-from app import main, usage
-from app.n8n_client import N8nIngestError
-from app.usage import (
+from app import main, settings
+from app.services import usage
+from app.services.ingest import N8nIngestError
+from app.services.usage import (
     DEMO_AI_QUESTIONS_PER_DAY,
     DEMO_SAMPLE_READS_PER_DAY,
     LIMIT_MESSAGE,
@@ -37,7 +38,7 @@ def _read(client: TestClient, headers: dict[str, str] | None = None):
 
 
 def _hide_seeds(monkeypatch: pytest.MonkeyPatch, folder: Path) -> None:
-    monkeypatch.setattr(main, "SEED_DIR", folder / "no-seeds")
+    monkeypatch.setattr(settings, "SEED_DIR", folder / "no-seeds")
 
 
 def _limits(

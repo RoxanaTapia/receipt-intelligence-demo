@@ -63,6 +63,11 @@ def guard_text(value: str) -> str:
 def line_rows(examples: list[Any], live_imports: list[Any]) -> list[LineRow]:
     """One spreadsheet row per line item.
 
+    Story: turn the visible catalog into the same lines the page lists.
+    Steps:
+        1. Build one row per line item on each receipt.
+        2. Sort by date, merchant, file name, then original line order.
+
     ``line_total`` is the line's ``price`` (already the line total), rounded
     to two decimal places. ``unit_price`` is that total divided by quantity,
     also rounded to two decimal places. A quantity of zero exports ``0``.

@@ -6,9 +6,10 @@ import json
 from pathlib import Path
 
 import pytest
-from app import main
-from app.sample import SAMPLE_ID
-from app.sample_receipt import receipt_payload
+from app import main, settings
+from app.domain.sample import SAMPLE_ID
+from app.domain.sample_receipt import receipt_payload
+from app.services import clients
 from fastapi.testclient import TestClient
 
 SEED_DIR = Path(__file__).resolve().parents[1] / "seed"
@@ -84,21 +85,21 @@ class FakeN8n:
 @pytest.fixture
 def fake_api(monkeypatch: pytest.MonkeyPatch) -> FakeApi:
     api = FakeApi()
-    monkeypatch.setattr(main, "api", api)
+    monkeypatch.setattr(clients, "api", api)
     return api
 
 
 @pytest.fixture
 def data_dir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    monkeypatch.setattr(main, "RECEIPT_DATA_PATH", tmp_path)
-    monkeypatch.setattr(main, "SEED_DIR", SEED_DIR)
+    monkeypatch.setattr(settings, "RECEIPT_DATA_PATH", tmp_path)
+    monkeypatch.setattr(settings, "SEED_DIR", SEED_DIR)
     return tmp_path
 
 
 @pytest.fixture
 def fake_n8n(data_dir: Path, monkeypatch: pytest.MonkeyPatch) -> FakeN8n:
     n8n = FakeN8n(data_dir)
-    monkeypatch.setattr(main, "n8n", n8n)
+    monkeypatch.setattr(clients, "n8n", n8n)
     return n8n
 
 

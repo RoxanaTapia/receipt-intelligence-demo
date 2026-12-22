@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from app.main import _parse_window
-from app.page import parse_posted_step
-from app.questions import SUGGESTED_QUESTIONS
-from app.sample_receipt import MERCHANT
+from app.domain.questions import SUGGESTED_QUESTIONS
+from app.domain.sample_receipt import MERCHANT
+from app.panels.page import parse_posted_step
+from app.routes.helpers import parse_window
 
 
 def _step_class(html: str, step: int) -> str:
@@ -18,13 +18,13 @@ def _step_class(html: str, step: int) -> str:
 
 
 def test_parse_window_falls_back_to_demo_span() -> None:
-    start, end = _parse_window(None, None)
+    start, end = parse_window(None, None)
     assert start == "2026-07-01"
     assert end == "2026-08-31"
 
 
 def test_parse_window_swaps_reversed_dates() -> None:
-    start, end = _parse_window("2026-08-31", "2026-07-01")
+    start, end = parse_window("2026-08-31", "2026-07-01")
     assert start == "2026-07-01"
     assert end == "2026-08-31"
 
@@ -198,7 +198,7 @@ def test_live_selection_does_not_duplicate_main_receipt(client, fake_n8n) -> Non
 
 
 def test_demo_css_includes_new_rules() -> None:
-    from app.main import DEMO_CSS
+    from app.settings import DEMO_CSS
 
     assert ".ask-chip" in DEMO_CSS
     assert ".sample-one-click" in DEMO_CSS

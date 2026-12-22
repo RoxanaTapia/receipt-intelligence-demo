@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from app.money import format_money, present_answer_text
+from app.domain.money import format_money, present_answer_text
 
 
 def test_format_money_uses_sample_currency() -> None:

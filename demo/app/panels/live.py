@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from app.examples import ExampleReceipt
+from app.domain.examples import ExampleReceipt
 
 
 def _resolve_live_panel(

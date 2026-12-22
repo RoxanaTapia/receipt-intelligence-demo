@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from app import main
-from app.sample_receipt import MERCHANT
-from app.session import IMPORTS_COOKIE, SESSION_COOKIE
+from app.domain.sample_receipt import MERCHANT
+from app.services.session import IMPORTS_COOKIE, SESSION_COOKIE
 from fastapi.testclient import TestClient
 
 
