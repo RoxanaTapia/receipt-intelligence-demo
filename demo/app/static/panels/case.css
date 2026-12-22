@@ -1,6 +1,127 @@
 /* August case. One column, so a phone and a wide window tell the same story.
    The product name override is ours: the kit files are hash-checked. */
 
+.story-hero {
+  display: grid;
+  gap: 0;
+  margin: 0 0 calc(var(--space) * 2);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.story-copy {
+  padding: 24px 24px 20px;
+}
+
+.story-kicker {
+  margin: 0 0 8px;
+  color: var(--color-eyebrow, #AA4A46);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.story-hero h1 {
+  margin: 0;
+}
+
+.story-rule {
+  display: block;
+  width: 2.4rem;
+  height: 2px;
+  margin: 12px 0 14px;
+  background: var(--color-coral, #AA4A46);
+}
+
+.story-hero .lede {
+  margin: 0;
+  max-width: none;
+}
+
+.story-frame {
+  min-height: 200px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.story-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.case-note {
+  margin: 0 0 calc(var(--space) * 2);
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.tech-card {
+  margin-top: calc(var(--space) * 2);
+}
+
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.tech-list li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.tech-card p {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.tech-card p:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 800px) {
+  .story-hero {
+    grid-template-columns: 1.05fr 0.95fr;
+    min-height: 280px;
+    align-items: stretch;
+  }
+
+  .story-frame {
+    min-height: 100%;
+  }
+}
+
+:root[data-theme="dark"] .story-hero {
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .story-frame {
+  box-shadow: inset 0 0 0 1px rgba(251, 245, 242, 0.12);
+  background: var(--color-navy, #0E1629);
+}
+
+:root[data-theme="dark"] .story-art {
+  opacity: 0.88;
+  filter: saturate(0.9) brightness(0.82);
+}
+
 .flow {
   grid-template-columns: 1fr;
 }
@@ -32,8 +153,9 @@
 }
 
 .receipt-card.is-new {
-  border-color: var(--accent);
+  border-color: var(--color-coral, #AA4A46);
   background: var(--accent-soft);
+  box-shadow: inset 0 3px 0 var(--color-eyebrow, #AA4A46);
 }
 
 .receipt-card .sample-one-click {
@@ -160,6 +282,22 @@
   gap: 8px;
 }
 
+.end-card .convert-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.end-card .convert-prompt {
+  margin: 0;
+  font-weight: 650;
+}
+
 @media (min-width: 700px) {
   .end-card .export-actions {
     grid-template-columns: 1fr 1fr;
@@ -175,22 +313,35 @@ tr.dk-source td {
   background: var(--accent-soft);
 }
 
-/* Kit ellipsizes .dk-product. At 390px the full name needs its own line. */
+/* Kit ellipsizes .dk-product. At 390px the full name needs its own line.
+   The language toggle shares the tools row, so the exit link wraps under it. */
 @media (max-width: 520px) {
   .dk-bar {
     height: auto;
-    align-items: center;
     padding-top: 6px;
     padding-bottom: 6px;
   }
 
-  .dk-brand {
+  .dk-tools {
     flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 9.75rem;
     row-gap: 2px;
   }
 
-  .dk-product {
+  .dk-exit {
     flex: 1 0 100%;
+    justify-content: flex-end;
+    min-height: 32px;
+    padding: 0;
+  }
+
+  .dk-wordmark-name {
+    overflow: visible;
+    text-overflow: unset;
+  }
+
+  .dk-product {
     overflow: visible;
     font-size: 0.95rem;
     text-overflow: clip;

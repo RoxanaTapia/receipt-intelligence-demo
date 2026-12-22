@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en"{% if operator %} data-operator="true"{% endif %}>
+<html lang="{{ copy.html_lang }}"{% if operator %} data-operator="true"{% endif %}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{% block title %}Receipt Intelligence{% endblock %}</title>
+    <title>{% block title %}{{ copy.page_title }}{% endblock %}</title>
     <meta name="theme-color" content="#FDF8F7" />
     <link rel="icon" href="{{ public_url('/demo-kit/favicon.svg') }}" type="image/svg+xml" />
     <link rel="icon" href="{{ public_url('/demo-kit/favicon-32.png') }}" type="image/png" sizes="32x32" />
@@ -27,6 +27,10 @@
           <span class="dk-product">Receipt Intelligence</span>
         </div>
         <div class="dk-tools">
+          <nav class="lang-toggle" aria-label="{{ copy.lang_label }}">
+            <a href="{{ public_url('/') }}?lang=en"{% if lang == "en" %} aria-current="true"{% endif %}>EN</a>
+            <a href="{{ public_url('/') }}?lang=de"{% if lang == "de" %} aria-current="true"{% endif %}>DE</a>
+          </nav>
           <div class="theme-menu">
             <button type="button" class="theme-toggle" id="theme-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu" aria-label="Auto">
               <svg class="theme-icon theme-icon-auto" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 20h8M12 15.5V20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -58,7 +62,7 @@
           </a>
         </div>
       </div>
-      <p class="dk-note">Portfolio demo · fictional shops · demo currency (DC)</p>
+      <p class="dk-note">{{ copy.dk_note }}</p>
     </header>
     <main id="main" class="dk-enter"{% if scroll_target %} data-scroll="{{ scroll_target }}"{% endif %}>{% block content %}{% endblock %}</main>
     <footer class="dk-footer">

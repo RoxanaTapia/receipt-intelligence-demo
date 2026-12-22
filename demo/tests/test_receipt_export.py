@@ -357,7 +357,7 @@ def test_page_renders_download_buttons(client) -> None:
         data={"question": "How much did I spend on snacks in August?"},
     ).text
     block = html.split('id="your-receipts"', 1)[1].split("</section>", 1)[0]
-    assert 'class="btn" href="export/receipts.xlsx"' in block
+    assert 'class="btn-secondary" href="export/receipts.xlsx"' in block
     assert 'class="btn-secondary" href="export/receipts.csv"' in block
     assert "Download as spreadsheet" in block
     assert block.index("Download as spreadsheet") < block.index("Download CSV")
@@ -370,7 +370,7 @@ def test_download_buttons_follow_public_url_prefix(client, monkeypatch) -> None:
         data={"question": "How much did I spend on snacks in August?"},
     ).text
     block = html.split('id="your-receipts"', 1)[1]
-    assert 'class="btn" href="/app/export/receipts.xlsx"' in block
+    assert 'class="btn-secondary" href="/app/export/receipts.xlsx"' in block
     assert 'class="btn-secondary" href="/app/export/receipts.csv"' in block
 
 
