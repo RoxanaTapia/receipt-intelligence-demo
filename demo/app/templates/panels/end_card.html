@@ -1,9 +1,9 @@
 <section class="step-card end-card" id="end-card">
-  <h2>Take this with you</h2>
-  <p class="meta">The figures above are sample data. Download them.</p>
+  <h2>{{ copy.end_heading }}</h2>
+  <p class="meta">{{ copy.end_meta }}</p>
   <div class="export-actions" id="your-receipts">
-    <a class="btn-secondary" href="{{ public_url('/export/receipts.xlsx') }}">Download as spreadsheet</a>
-    <a class="btn-secondary" href="{{ public_url('/export/receipts.csv') }}">Download CSV</a>
+    <a class="btn-secondary" href="{{ public_url('/export/receipts.xlsx') }}">{{ copy.download_sheet }}</a>
+    <a class="btn-secondary" href="{{ public_url('/export/receipts.csv') }}">{{ copy.download_csv }}</a>
   </div>
   <div class="convert-cta">
     <p class="convert-prompt">{{ copy.end_prompt }}</p>

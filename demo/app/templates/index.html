@@ -18,24 +18,24 @@
     />
   </div>
 </section>
-<p class="case-note">Where did August go? Corner Studio is a fictional studio. Every figure is sample data, in demo currency (DC).</p>
+<p class="case-note">{{ copy.case_note }}</p>
 
 {% if not examples %}
 <div class="banner warn">
-  No receipts loaded yet. Seed the shared volume with
-  <code>./deploy/seed-demo-data.sh</code>, then refresh.
+  {{ copy.no_receipts }}
+  <code>./deploy/seed-demo-data.sh</code>{{ copy.no_receipts_then }}
 </div>
 {% endif %}
 
-<ol class="flow-nav" id="flow-nav" aria-label="Case steps">
+<ol class="flow-nav" id="flow-nav" aria-label="{{ copy.flow_label }}">
   <li class="{% if flow_step == 1 %}is-current{% elif flow_step > 1 %}is-done{% endif %}">
-    <span class="flow-num">1</span> August receipts
+    <span class="flow-num">1</span> {{ copy.step_receipts }}
   </li>
   <li class="{% if flow_step == 2 %}is-current{% elif flow_step > 2 %}is-done{% endif %}">
-    <span class="flow-num">2</span> Read
+    <span class="flow-num">2</span> {{ copy.step_read }}
   </li>
   <li class="{% if flow_step == 3 %}is-current{% endif %}">
-    <span class="flow-num">3</span> Ask
+    <span class="flow-num">3</span> {{ copy.step_ask }}
   </li>
 </ol>
 
@@ -54,7 +54,7 @@
     <li>FastAPI</li>
     <li>n8n</li>
     <li>Docker Compose</li>
-    <li>Hosted AI API</li>
+    <li>{{ copy.hosted_ai }}</li>
   </ul>
   <p>{{ copy.trust }}</p>
   <p>{{ copy.handoff }}</p>
@@ -126,11 +126,14 @@
       scope.querySelectorAll('[data-live-time="' + kind + '"]').forEach(function (el) {
         if (kind === "read") {
           const items = Number(el.getAttribute("data-items") || "0");
-          const noun = items === 1 ? "item" : "items";
+          const one = document.body.getAttribute("data-item-one") || "item";
+          const many = document.body.getAttribute("data-item-many") || "items";
+          const noun = items === 1 ? one : many;
           el.textContent = items + " " + noun + " · " + seconds.toFixed(1) + "s";
           return;
         }
-        el.textContent = "Answered in " + seconds.toFixed(1) + "s";
+        const answered = document.body.getAttribute("data-answered-in") || "Answered in";
+        el.textContent = answered + " " + seconds.toFixed(1) + "s";
       });
     }
 

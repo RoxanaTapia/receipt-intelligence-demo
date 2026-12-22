@@ -15,6 +15,7 @@ import time
 from fastapi import APIRouter, Form, Request
 from fastapi.responses import HTMLResponse
 
+from app.domain.copy import page_copy, resolve_lang
 from app.domain.money import present_answer_text
 from app.domain.questions import prepare_question
 from app.domain.receipt_answers import case_view
@@ -22,7 +23,7 @@ from app.panels.page import render_page
 from app.routes.helpers import parse_window, visible_receipts
 from app.services import clients
 from app.services.api import ApiError
-from app.services.usage import LIMIT_MESSAGE, allow_model_question
+from app.services.usage import allow_model_question
 
 router = APIRouter()
 
@@ -43,22 +44,21 @@ def ask(
     answer_source = None
     view = None
     started = time.monotonic()
+    lang = resolve_lang(request)
+    copy = page_copy(lang)
 
     if not cleaned:
-        qa_error = "Enter a budget question first."
+        qa_error = copy["ask_empty"]
     else:
         receipts, current = visible_receipts(request)
         # Step 2: answer from the visible catalog when it matches.
-        view = case_view(cleaned, receipts, current=current)
+        view = case_view(cleaned, receipts, current=current, lang=lang)
         if view:
             answer_source = view.source
             answer = {"answer": view.text}
         elif receipts:
             # Skip the API so a volume-wide total cannot contradict the cards.
-            qa_error = (
-                "I couldn't match that to a spending question for these receipts. "
-                "Try a suggested question, or a category (food, drinks, snacks…)."
-            )
+            qa_error = copy["ask_unmatched"]
         else:
             # Step 3: the only call to the API /questions endpoint (two model calls).
             if allow_model_question(request):
@@ -78,7 +78,7 @@ def ask(
                 except ApiError as exc:
                     qa_error = str(exc)
             else:
-                qa_error = LIMIT_MESSAGE
+                qa_error = copy["ask_limit"]
 
     elapsed = time.monotonic() - started
     # An empty question is a validation note, not an answer we timed.

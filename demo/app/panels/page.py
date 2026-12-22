@@ -16,10 +16,16 @@ from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
 from app import settings
-from app.domain.copy import LANG_COOKIE, page_copy, resolve_lang
+from app.domain.copy import (
+    LANG_COOKIE,
+    category_label,
+    display_question,
+    page_copy,
+    resolve_lang,
+    suggested_questions,
+)
 from app.domain.examples import ExampleReceipt, get_example, session_catalog
 from app.domain.money import DEMO_CURRENCY, format_money
-from app.domain.questions import SUGGESTED_QUESTIONS
 from app.domain.receipt_answers import CaseView, merchant_name, receipt_list_rows, story_date
 from app.domain.sample import SAMPLE_FILENAME, SAMPLE_ID, SAMPLE_VISITOR_NAME, sample_pdf_path
 from app.domain.sample_receipt import DATE as SAMPLE_DATE
@@ -66,11 +72,12 @@ def _base_context(request: Request) -> dict[str, Any]:
         "demo_end": settings.DEMO_END_DATE,
         "demo_currency": DEMO_CURRENCY,
         "money": format_money,
-        "story_date": story_date,
+        "story_date": lambda value: story_date(value, lang),
+        "category_label": lambda name: category_label(str(name or ""), lang),
         "sample_id": SAMPLE_ID,
         "sample_filename": SAMPLE_FILENAME,
         "sample_visitor_name": SAMPLE_VISITOR_NAME,
-        "suggested_questions": SUGGESTED_QUESTIONS,
+        "suggested_questions": suggested_questions(lang),
     }
 
 
@@ -104,6 +111,7 @@ def render_page(
         4. Render the template and write cookies.
     """
     # Step 1: normalize the window and remember a new live import.
+    lang = resolve_lang(request)
     start, end = parse_window(window_start, window_end)
     sid = session_id(request)
     owned = owned_filenames(request)
@@ -152,7 +160,7 @@ def render_page(
             elapsed = None
     read_summary = ""
     if panel_receipt:
-        read_summary = format_read_summary(line_item_count(panel_receipt), elapsed)
+        read_summary = format_read_summary(line_item_count(panel_receipt), elapsed, lang)
 
     # Step 4: render the template and write cookies.
     response = templates.TemplateResponse(
@@ -162,7 +170,7 @@ def render_page(
             **_base_context(request),
             "examples": examples,
             "live_imports": live_imports,
-            "august_cards": _august_cards(examples, live_imports),
+            "august_cards": _august_cards(examples, live_imports, lang),
             "your_receipts": receipt_list_rows(examples, live_imports),
             "selected": selected,
             "picked_example": bool(example),
@@ -175,11 +183,12 @@ def render_page(
             "api_error": api_error,
             "answer": answer,
             "answer_source": source if answer and answer.get("answer") else "",
-            "answer_time": format_answer_time(ask_elapsed) if answer else "",
+            "answer_time": format_answer_time(ask_elapsed, lang) if answer else "",
             "ask_elapsed": ask_elapsed,
             "case_answer": case_answer if answer else None,
             "cited_lines": list(case_answer.cited) if case_answer and answer else [],
             "question": question,
+            "display_question": display_question(question, lang),
             "qa_error": qa_error,
             "live_receipt": live_receipt,
             "live_panel": panel_receipt,
@@ -218,28 +227,29 @@ def render_page(
 def _august_cards(
     examples: list[ExampleReceipt],
     live_imports: list[ExampleReceipt],
+    lang: str = "en",
 ) -> list[dict[str, Any]]:
     """Three seeded receipts, then Green Basket Market marked new.
 
     The new card is a label until this session reads the allowlisted sample.
     """
-    seeded = [_seed_card(item) for item in examples]
+    seeded = [_seed_card(item, lang=lang) for item in examples]
     fresh = next(
         (item for item in live_imports if merchant_name(item.receipt) == SAMPLE_MERCHANT),
         None,
     )
     if fresh is not None:
-        new_card = _seed_card(fresh, is_new=True, read=True)
+        new_card = _seed_card(fresh, is_new=True, read=True, lang=lang)
     else:
         new_card = {
             "merchant": SAMPLE_MERCHANT,
-            "when": story_date(SAMPLE_DATE),
+            "when": story_date(SAMPLE_DATE, lang),
             "total_label": "",
             "is_new": True,
             "read": False,
         }
     others = [
-        _seed_card(item, is_new=True, read=True)
+        _seed_card(item, is_new=True, read=True, lang=lang)
         for item in live_imports
         if merchant_name(item.receipt) != SAMPLE_MERCHANT
     ]
@@ -247,7 +257,9 @@ def _august_cards(
     return [new_card, *seeded, *others]
 
 
-def _seed_card(item: ExampleReceipt, *, is_new: bool = False, read: bool = False) -> dict[str, Any]:
+def _seed_card(
+    item: ExampleReceipt, *, is_new: bool = False, read: bool = False, lang: str = "en"
+) -> dict[str, Any]:
     receipt = item.receipt
     total = receipt.get("total")
     try:
@@ -257,7 +269,7 @@ def _seed_card(item: ExampleReceipt, *, is_new: bool = False, read: bool = False
     raw_date = str(receipt.get("date") or "")
     return {
         "merchant": merchant_name(receipt),
-        "when": story_date(raw_date) if raw_date else "",
+        "when": story_date(raw_date, lang) if raw_date else "",
         "total_label": total_label,
         "is_new": is_new,
         "read": read,

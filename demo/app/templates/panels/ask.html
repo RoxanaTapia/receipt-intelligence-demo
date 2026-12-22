@@ -1,6 +1,6 @@
 <section class="step-card" id="ask-panel">
-  <h2>Ask about August</h2>
-  <p class="meta">Tap a question. {{ copy.totals_checked }}</p>
+  <h2>{{ copy.ask_heading }}</h2>
+  <p class="meta">{{ copy.ask_hint }} {{ copy.totals_checked }}</p>
   <form class="ask-form" id="ask-form" method="post" action="{{ public_url('/ask') }}">
     {% if selected %}
     <input type="hidden" name="example" value="{{ selected.id }}" />
@@ -10,11 +10,11 @@
     <input type="hidden" id="question" name="question" data-keep="question" value="{{ question }}" />
     <input type="hidden" name="flow_step" data-keep="flow-step" value="{{ flow_step }}" />
     <button type="submit" id="ask-btn" class="visually-hidden" {% if not your_receipts %}disabled{% endif %}>
-      <span class="btn-idle">Ask</span>
-      <span class="btn-busy" hidden>Thinking…</span>
+      <span class="btn-idle">{{ copy.ask_button }}</span>
+      <span class="btn-busy" hidden>{{ copy.thinking }}</span>
     </button>
-    <p class="meta ask-wait" id="ask-wait" hidden>Thinking…</p>
-    <div class="ask-chips" role="group" aria-label="Suggested questions">
+    <p class="meta ask-wait" id="ask-wait" hidden>{{ copy.thinking }}</p>
+    <div class="ask-chips" role="group" aria-label="{{ copy.suggested_label }}">
       {% for item in suggested_questions %}
       <button
         type="button"
@@ -33,11 +33,11 @@
     {% endif %}
     {% elif answer and answer.answer %}
     <div class="answer-card">
-      <p class="answer-q">{{ question }}</p>
+      <p class="answer-q">{{ display_question }}</p>
       {% if case_answer and case_answer.amount is not none %}
       <p class="answer-amount">
         <span class="num" data-count-money="{{ '%.2f'|format(case_answer.amount) }}">{{ money(case_answer.amount) }}</span>
-        <span class="sample-tag">Sample data</span>
+        <span class="sample-tag">{{ copy.sample_data }}</span>
       </p>
       {% endif %}
       <p class="answer-a">{{ answer.answer }}</p>
@@ -45,7 +45,7 @@
       <div class="cats">
         {% for row in case_answer.categories %}
         <div class="cat-row">
-          <span class="cat-name">{{ row.name }}</span>
+          <span class="cat-name">{{ category_label(row.name) }}</span>
           <span class="num">{{ money(row.amount) }}</span>
           <div class="cat-bar" aria-hidden="true">
             <span style="--to: {{ row.share }}%"></span>
@@ -72,7 +72,7 @@
       {% endif %}
     </div>
     {% elif question %}
-    <p class="kept-question">{{ question }}</p>
+    <p class="kept-question">{{ display_question }}</p>
     {% endif %}
   </div>
 </section>

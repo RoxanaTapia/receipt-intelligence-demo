@@ -14,8 +14,12 @@
     {# Page rules stay inlined so a proxy miss on /static cannot unstyle the flow. #}
     <style>{{ demo_css | safe }}</style>
   </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+  <body
+    data-item-one="{{ copy.item_one }}"
+    data-item-many="{{ copy.item_many }}"
+    data-answered-in="{{ copy.answered_in }}"
+  >
+    <a class="skip-link" href="#main">{{ copy.skip }}</a>
     <header class="dk-header">
       <div class="dk-bar">
         <div class="dk-brand">
@@ -32,7 +36,7 @@
             <a href="{{ public_url('/') }}?lang=de"{% if lang == "de" %} aria-current="true"{% endif %}>DE</a>
           </nav>
           <div class="theme-menu">
-            <button type="button" class="theme-toggle" id="theme-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu" aria-label="Auto">
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu" aria-label="{{ copy.theme_auto }}">
               <svg class="theme-icon theme-icon-auto" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 20h8M12 15.5V20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
               <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
               <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.6A7.4 7.4 0 0 1 9.4 4 7.2 7.2 0 1 0 20 14.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
@@ -41,24 +45,24 @@
               <button type="button" class="theme-option" role="menuitemradio" data-set-theme="auto" aria-checked="true">
                 <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 20h8M12 15.5V20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
                 <span class="theme-option-copy">
-                  <span>Auto</span>
-                  <span class="theme-hint">Same as this device</span>
+                  <span>{{ copy.theme_auto }}</span>
+                  <span class="theme-hint">{{ copy.theme_auto_hint }}</span>
                 </span>
               </button>
               <button type="button" class="theme-option" role="menuitemradio" data-set-theme="light" aria-checked="false">
                 <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-                <span>Light</span>
+                <span>{{ copy.theme_light }}</span>
               </button>
               <button type="button" class="theme-option" role="menuitemradio" data-set-theme="dark" aria-checked="false">
                 <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.6A7.4 7.4 0 0 1 9.4 4 7.2 7.2 0 1 0 20 14.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-                <span>Dark</span>
+                <span>{{ copy.theme_dark }}</span>
               </button>
             </div>
           </div>
           {# Host-absolute: ops logout lives on the edge, not under ROOT_PATH. #}
           <a class="dk-exit" id="demo-exit" href="{% if operator %}/ops/logout{% else %}https://roxanatapia.dev/{% endif %}">
-            <span class="dk-exit-visitor">Back to portfolio</span>
-            <span class="dk-exit-ops">Log out</span>
+            <span class="dk-exit-visitor">{{ copy.back_portfolio }}</span>
+            <span class="dk-exit-ops">{{ copy.log_out }}</span>
           </a>
         </div>
       </div>
@@ -67,11 +71,34 @@
     <main id="main" class="dk-enter"{% if scroll_target %} data-scroll="{{ scroll_target }}"{% endif %}>{% block content %}{% endblock %}</main>
     <footer class="dk-footer">
       <div class="dk-footer-slot">
-        <a href="https://roxanatapia.dev/">Built by Roxana Tapia</a>
-        <span aria-hidden="true">·</span>
-        <a href="https://roxanatapia.dev/cases/receipts">How it's built</a>
-        <span aria-hidden="true">·</span>
-        <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3r5LJ7bPLsMMNRH2fcH9DkzDNTf8oA8XIg0NX9aNpoKezPGMN2Z2OTD-baqG9XoB5vfehzJnzt?gv=true" target="_blank" rel="noopener noreferrer">Book a call</a>
+        <p class="find-kicker">{{ copy.find_me }}</p>
+        <nav class="find-row" aria-label="{{ copy.find_me }}">
+          <a class="find-link" href="https://github.com/RoxanaTapia" target="_blank" rel="noopener noreferrer">
+            <svg class="find-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a class="find-link" href="https://www.upwork.com/freelancers/roxanadev" target="_blank" rel="noopener noreferrer">
+            <svg class="find-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></svg>
+            <span>Upwork</span>
+          </a>
+          <a class="find-link" href="https://www.malt.com/profile/roxanatapia" target="_blank" rel="noopener noreferrer">
+            <svg class="find-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3.2 19.2V4.8h3.1l5.7 8.2 5.7-8.2h3.1v14.4h-2.8V9.6l-6 8.6-6-8.6v9.6z"/></svg>
+            <span>Malt</span>
+          </a>
+          <a class="find-link" href="https://www.fiverr.com/s/0DE5N2y" target="_blank" rel="noopener noreferrer">
+            <svg class="find-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.4 4.2h9.2v2.5H9.2v3.2h5.4v2.4H9.2V19.8H6.4z"/><circle cx="17.5" cy="5.6" r="1.7" fill="currentColor"/></svg>
+            <span>Fiverr</span>
+          </a>
+          <a class="find-link" href="https://www.freelancermap.de/profil/python-specialist-private-ai-und-automation-data-engineer" target="_blank" rel="noopener noreferrer">
+            <svg class="find-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 0C5.3723 0 0 5.3723 0 12s5.3723 12 12 12l-.0115-1.3962H12c5.857 0 10.6038-4.7469 10.6038-10.6038H24c0-6.6277-5.3723-12-12-12m0 21.2054c-5.0838 0-9.2054-4.1216-9.2054-9.2054S6.9162 2.7923 12 2.7923s9.2054 4.1215 9.2054 9.2054S17.0838 21.203 12 21.203zm6.3254-4.597c3.577-5.0492.173-10.2115-2.8639-11.6146-3.6092.5747-6.8607 3.9254-7.2323 7.9108 2.8177 4.8162 8.5039 4.223 10.0985 3.7039m-9.9115-1.4493c.2653 1.6362.7246 3.247 1.703 4.4377 3.4246.8839 6.45-.7823 7.9431-2.6423-3.15 1.463-6.6623.623-9.6438-1.7954M4.7054 9.0715c-1.897 4.9939 1.3246 9.1431 4.6754 10.3039-1.0754-1.3108-1.8531-3.1639-2.0516-4.9985-1.4307-1.4307-2.4115-3.2492-2.6261-5.3054M14.31 4.53c-3.09-1.0062-6.0508.1915-7.7423 1.7954.0438 2.0746.3761 3.6946.9092 5.07.7316-3.48 3.5516-6.3416 6.8331-6.863"/></svg>
+            <span>freelancermap</span>
+          </a>
+          <a class="find-link" href="https://www.linkedin.com/in/roxana-tapia/" target="_blank" rel="noopener noreferrer">
+            <svg class="find-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 1 1 8.3 6.5a1.78 1.78 0 0 1-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0 0 13 14.19a.66.66 0 0 0 0 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 0 1 2.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+        </nav>
+        <p class="footer-role">{{ copy.footer_role }}</p>
       </div>
     </footer>
     <script src="{{ public_url('/demo-kit/theme.js') }}"></script>

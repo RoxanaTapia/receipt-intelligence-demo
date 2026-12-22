@@ -61,15 +61,17 @@ def test_header_uses_the_wordmark_product_and_footer(client) -> None:
     assert 'html[data-operator="true"] .dk-exit-visitor {\n  display: none;' in css
     assert 'html[data-operator="true"] .dk-exit-ops {\n  display: inline;' in css
     assert ".dk-exit {\n  min-height: 40px;\n  padding: 0 14px;" in css
-    footer = html.split('class="dk-footer-slot"', 1)[1].split("</div>", 1)[0]
-    assert footer.count("<a ") == 3
-    assert footer.index("Built by Roxana Tapia") < footer.index("How it's built")
-    assert footer.index("How it's built") < footer.index("Book a call")
-    assert 'href="https://roxanatapia.dev/">Built by Roxana Tapia</a>' in footer
-    assert 'href="https://roxanatapia.dev/cases/receipts">How it\'s built</a>' in footer
-    assert f"{BOOKING_LINK}>Book a call</a>" in footer
-    assert 'href="https://roxanatapia.dev/cases/receipts" target=' not in html
-    assert html.count('href="https://roxanatapia.dev/"') == 3
+    footer = html.split('class="dk-footer-slot"', 1)[1].split("</footer>", 1)[0]
+    assert "Find me on" in footer
+    tagline = "Senior AI Engineer · AI engineering for documents · Ex-Zalando · M.Sc. TU Berlin"
+    assert tagline in footer
+    assert footer.count("<a ") == 6
+    assert 'href="https://github.com/RoxanaTapia"' in footer
+    assert 'href="https://www.linkedin.com/in/roxana-tapia/"' in footer
+    assert "Built by Roxana Tapia" not in footer
+    assert "How it's built" not in footer
+    assert "Book a call" not in footer
+    assert html.count('href="https://roxanatapia.dev/"') == 2
     assert "demo-kit/theme-init.js" in html
     assert "demo-kit/theme.js" in html
     assert "demo-kit/motion.js" in html
@@ -101,7 +103,7 @@ def test_end_card_book_a_call_opens_the_booking_page(client) -> None:
     assert export.count('class="btn-secondary"') == 2
     assert 'class="btn"' not in export
     assert end.count('class="btn"') == 1
-    assert html.count(BOOKING_LINK) == 2
+    assert html.count(BOOKING_LINK) == 1
     assert 'href="https://roxanatapia.dev/">Book a call</a>' not in html
     assert "Exit demo" not in html
     assert "/invite/exit" not in html
@@ -116,7 +118,7 @@ def test_operator_header_sets_the_flag_and_loads_the_heartbeat(client) -> None:
     assert 'class="dk-exit-visitor">Back to portfolio</span>' in html
     assert "demo-kit/ops-heartbeat.js" in html
     assert "Exit demo" not in html
-    assert html.count('href="https://roxanatapia.dev/"') == 2
+    assert html.count('href="https://roxanatapia.dev/"') == 1
     theme = client.get("/demo-kit/theme.js")
     assert theme.status_code == 200
     assert 'link.setAttribute("href", "/ops/logout")' in theme.text

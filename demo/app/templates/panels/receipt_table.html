@@ -2,8 +2,8 @@
 <table>
   <thead>
     <tr>
-      <th>Item</th>
-      <th>Category</th>
+      <th>{{ copy.table_item }}</th>
+      <th>{{ copy.table_category }}</th>
       <th class="num">DC</th>
     </tr>
   </thead>
@@ -11,7 +11,7 @@
     {% for line in receipt.line_items %}
     <tr class="line-in{% if line.description in cited_lines %} dk-source{% endif %}" style="--i: {{ loop.index0 + 2 }}">
       <td>{{ line.description }}</td>
-      <td><span class="cat-chip">{{ line.category }}</span></td>
+      <td><span class="cat-chip">{{ category_label(line.category) }}</span></td>
       <td class="num">{{ money(line.price) }}</td>
     </tr>
     {% endfor %}
@@ -19,6 +19,6 @@
 </table>
 </div>
 <div class="receipt-total line-in" style="--i: {{ receipt.line_items|length + 2 }}">
-  <span>Total <span class="sample-tag">Sample data</span></span>
+  <span>{{ copy.table_total }} <span class="sample-tag">{{ copy.sample_data }}</span></span>
   <span class="num">{{ money(receipt.total) }}</span>
 </div>

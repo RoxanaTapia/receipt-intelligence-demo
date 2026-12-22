@@ -313,27 +313,48 @@ tr.dk-source td {
   background: var(--accent-soft);
 }
 
-/* Kit ellipsizes .dk-product. At 390px the full name needs its own line.
-   The language toggle shares the tools row, so the exit link wraps under it. */
+/* At 390px the header stays in two rows: brand, then the tools.
+   Tap targets stay 44px, and the bar does not overflow sideways. */
 @media (max-width: 520px) {
   .dk-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "brand"
+      "tools";
+    align-items: center;
     height: auto;
+    min-height: var(--header-bar, 56px);
     padding-top: 6px;
     padding-bottom: 6px;
+    row-gap: 4px;
+    overflow-x: clip;
+  }
+
+  .dk-brand {
+    grid-area: brand;
+    display: flex;
+    min-width: 0;
+    width: 100%;
   }
 
   .dk-tools {
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    max-width: 9.75rem;
-    row-gap: 2px;
+    grid-area: tools;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    gap: 6px;
   }
 
   .dk-exit {
-    flex: 1 0 100%;
-    justify-content: flex-end;
-    min-height: 32px;
+    flex: 0 1 auto;
+    justify-content: flex-start;
+    min-height: 44px;
     padding: 0;
+    margin-left: auto;
   }
 
   .dk-wordmark-name {
@@ -346,4 +367,64 @@ tr.dk-source td {
     font-size: 0.95rem;
     text-overflow: clip;
   }
+}
+
+.dk-footer-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.find-kicker,
+.footer-role {
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.find-kicker {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.footer-role {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.find-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 8px;
+}
+
+.find-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.find-mark {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+.dk-footer-slot .find-link:hover,
+.dk-footer-slot .find-link:focus-visible {
+  color: var(--color-eyebrow, #AA4A46);
+}
+
+:root[data-theme="dark"] .dk-footer-slot .find-link:hover,
+:root[data-theme="dark"] .dk-footer-slot .find-link:focus-visible {
+  color: var(--color-coral, #F4B6AA);
 }
