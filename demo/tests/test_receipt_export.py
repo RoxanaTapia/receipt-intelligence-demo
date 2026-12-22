@@ -9,11 +9,12 @@ import zipfile
 from datetime import date
 from pathlib import Path
 
-from app import main
-from app.examples import ExampleReceipt
-from app.receipt_export import guard_text, line_rows, render_csv, render_xlsx
-from app.sample_receipt import ITEMS
-from app.session import IMPORTS_COOKIE
+from app import main, settings
+from app.domain.examples import ExampleReceipt
+from app.domain.sample_receipt import ITEMS
+from app.export.receipts import guard_text, line_rows, render_csv, render_xlsx
+from app.services import clients
+from app.services.session import IMPORTS_COOKIE
 from fastapi.testclient import TestClient
 from openpyxl import load_workbook
 
@@ -363,7 +364,7 @@ def test_page_renders_download_buttons(client) -> None:
 
 
 def test_download_buttons_follow_public_url_prefix(client, monkeypatch) -> None:
-    monkeypatch.setattr(main, "ROOT_PATH", "/app")
+    monkeypatch.setattr(settings, "ROOT_PATH", "/app")
     html = client.post(
         "/ask",
         data={"question": "How much did I spend on snacks in August?"},
@@ -374,7 +375,7 @@ def test_download_buttons_follow_public_url_prefix(client, monkeypatch) -> None:
 
 
 def test_download_buttons_hidden_without_receipts(client, monkeypatch, tmp_path: Path) -> None:
-    monkeypatch.setattr(main, "SEED_DIR", tmp_path / "no-seeds")
+    monkeypatch.setattr(settings, "SEED_DIR", tmp_path / "no-seeds")
     html = client.get("/").text
     assert "No receipts loaded yet." in html
     assert "Download as spreadsheet" not in html
@@ -386,9 +387,9 @@ def test_export_does_not_call_the_receipt_api(client, monkeypatch) -> None:
     def boom(*_args, **_kwargs):
         raise AssertionError("receipt API must not be called")
 
-    monkeypatch.setattr(main.api, "health", boom)
-    monkeypatch.setattr(main.api, "summary", boom)
-    monkeypatch.setattr(main.api, "ask", boom)
+    monkeypatch.setattr(clients.api, "health", boom)
+    monkeypatch.setattr(clients.api, "summary", boom)
+    monkeypatch.setattr(clients.api, "ask", boom)
     assert client.get("/export/receipts.csv").status_code == 200
     assert client.get("/export/receipts.xlsx").status_code == 200
 

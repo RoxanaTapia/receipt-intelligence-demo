@@ -25,9 +25,10 @@ This page is the map of the repository. The [root README](../README.md) is the p
 
 | Path | Open it for |
 |------|-------------|
-| [`demo/app/main.py`](../demo/app/main.py) | Sample download, live ingest, spending context, Q&A form |
-| [`demo/app/n8n_client.py`](../demo/app/n8n_client.py) | UX → n8n ingest webhook (Compose network only) |
-| [`demo/app/api_client.py`](../demo/app/api_client.py) | UX → analytics and questions API |
+| [`demo/app/main.py`](../demo/app/main.py) | App wiring and route registration |
+| [`demo/app/routes/`](../demo/app/routes/) | Sample download, live ingest, spending context, Q&A form |
+| [`demo/app/services/ingest.py`](../demo/app/services/ingest.py) | UX → n8n ingest webhook (Compose network only) |
+| [`demo/app/services/api.py`](../demo/app/services/api.py) | UX → analytics and questions API |
 | [`demo/seed/`](../demo/seed/) | Fictional example receipts for the seeded path |
 | [`demo/samples/`](../demo/samples/) | Allowlisted PDF the visitor downloads and uploads |
 | [`deploy/`](../deploy/) | Compose stack. Shared-host Caddy follows the [ai-doc deploy pattern](https://github.com/RoxanaTapia/ai-doc-to-chat-pipeline/tree/main/deploy) |

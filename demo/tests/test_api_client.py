@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from app.api_client import ApiError, ReceiptApiClient
+from app.services.api import ApiError, ReceiptApiClient
 
 
 def test_ask_sends_window_then_retries_on_422(monkeypatch) -> None:

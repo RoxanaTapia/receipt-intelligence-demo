@@ -16,8 +16,8 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Any
 
-from app.money import format_money
-from app.questions import _MONTH_NAME
+from app.domain.money import format_money
+from app.domain.questions import _MONTH_NAME
 
 CATEGORIES = ("snacks", "household", "drinks", "food")
 _CATEGORY_ORDER = ("food", "drinks", "household", "snacks")
@@ -126,7 +126,14 @@ def case_view(
     receipts: list[dict[str, Any]],
     current: dict[str, Any] | None = None,
 ) -> CaseView | None:
-    """Same answer as the sentence, plus the figure, bars, and cited lines."""
+    """Same answer as the sentence, plus the figure, bars, and cited lines.
+
+    Story: match the question to the receipts on the page, then build the card.
+    Steps:
+        1. Scope to this receipt or the visible catalog, then to a named month.
+        2. Try per-category, ranked item, named item, category, then total.
+        3. Return the card, or None when the question does not match.
+    """
     if not receipts:
         return None
     scoped, single = _scope(question, receipts, current)

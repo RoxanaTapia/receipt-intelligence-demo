@@ -64,7 +64,15 @@ def _spending_contrast(
     panel_receipt: dict[str, Any] | None,
     seed_dir: Path,
 ) -> dict[str, Any]:
-    """Before/after totals and category shares the spending panel renders."""
+    """Before/after totals and category shares the spending panel renders.
+
+    Story: the spending panel shows the window total, category shares, and the
+    change after a live read.
+    Steps:
+        1. Read before and after totals from the summaries.
+        2. Map category shares and the seed baseline.
+        3. Note when the live receipt sits outside the window.
+    """
     spend_before = (
         float(summary_before["total_spend"])
         if summary_before and summary_before.get("total_spend") is not None

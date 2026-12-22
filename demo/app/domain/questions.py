@@ -70,6 +70,11 @@ def apply_demo_window(question: str, window_start: str, window_end: str) -> str:
 def prepare_question(question: str, *, window_start: str, window_end: str) -> str:
     """Rewrite a visitor question so Q&A lands in the visible demo window.
 
+    Story: undated prompts should match the totals already on screen.
+    Steps:
+        1. Attach the demo year to a bare month name.
+        2. Pin an undated question to the visible window.
+
     The companion API decides the aggregation span (often ``date.today()`` when
     no date is in the text). Analytics on this page already uses ``window_start``
     / ``window_end``. We put that same span in the question so undated prompts
@@ -79,5 +84,7 @@ def prepare_question(question: str, *, window_start: str, window_end: str) -> st
         year = date.fromisoformat(window_start).year
     except ValueError:
         year = int(window_start[:4]) if len(window_start) >= 4 else 2026
+    # Step 1: attach the demo year to a bare month name.
     with_year = enrich_question_months(question, year=year)
+    # Step 2: pin an undated question to the visible window.
     return apply_demo_window(with_year, window_start, window_end)

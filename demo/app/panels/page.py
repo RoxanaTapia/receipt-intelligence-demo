@@ -1,37 +1,44 @@
-"""Assemble the visitor page from examples, the live panel, and spending contrast."""
+"""Assemble the visitor page from examples, the live panel, and spending contrast.
+
+Story: one HTML page shows the sample, the live receipt, spending, and the answer.
+Steps:
+    1. Read this browser's catalog and the spending summary.
+    2. Pick the live panel and the stepper.
+    3. Render the template and write the session cookies.
+"""
 
 from __future__ import annotations
 
-from pathlib import Path
 from typing import Any
 
 from fastapi import Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
-from app.examples import ExampleReceipt, get_example, session_catalog
-from app.live_panel import (
+from app import settings
+from app.domain.examples import ExampleReceipt, get_example, session_catalog
+from app.domain.money import DEMO_CURRENCY, format_money
+from app.domain.questions import SUGGESTED_QUESTIONS
+from app.domain.receipt_answers import CaseView, merchant_name, receipt_list_rows, story_date
+from app.domain.sample import SAMPLE_FILENAME, SAMPLE_ID, SAMPLE_VISITOR_NAME, sample_pdf_path
+from app.domain.sample_receipt import DATE as SAMPLE_DATE
+from app.domain.sample_receipt import MERCHANT as SAMPLE_MERCHANT
+from app.domain.spending import _spending_contrast
+from app.panels.live import (
     _resolve_live_panel,
     format_answer_time,
     format_read_summary,
     line_item_count,
 )
-from app.money import DEMO_CURRENCY, format_money
-from app.questions import SUGGESTED_QUESTIONS
-from app.receipt_answers import CaseView, merchant_name, receipt_list_rows, story_date
-from app.sample import SAMPLE_FILENAME, SAMPLE_ID, SAMPLE_VISITOR_NAME, sample_pdf_path
-from app.sample_receipt import DATE as SAMPLE_DATE
-from app.sample_receipt import MERCHANT as SAMPLE_MERCHANT
-from app.session import (
+from app.routes.helpers import operator_session, parse_window, safe_summary
+from app.services.session import (
     apply_session_cookies,
     owned_filenames,
     remember_import,
     session_id,
 )
-from app.spending import _spending_contrast
 
-APP_DIR = Path(__file__).resolve().parent
-templates = Jinja2Templates(directory=str(APP_DIR / "templates"))
+templates = Jinja2Templates(directory=str(settings.APP_DIR / "templates"))
 
 
 def parse_posted_step(raw: str | int | None) -> int | None:
@@ -45,24 +52,14 @@ def parse_posted_step(raw: str | int | None) -> int | None:
 
 
 def _base_context(request: Request) -> dict[str, Any]:
-    # ROOT_PATH and public_url stay in main.py (the /app prefix).
-    from app.main import (
-        DEMO_CSS,
-        DEMO_END_DATE,
-        DEMO_START_DATE,
-        ROOT_PATH,
-        operator_session,
-        public_url,
-    )
-
     return {
         "request": request,
-        "root_path": ROOT_PATH,
-        "public_url": public_url,
+        "root_path": settings.ROOT_PATH,
+        "public_url": settings.public_url,
         "operator": operator_session(request),
-        "demo_css": DEMO_CSS,
-        "demo_start": DEMO_START_DATE,
-        "demo_end": DEMO_END_DATE,
+        "demo_css": settings.DEMO_CSS,
+        "demo_start": settings.DEMO_START_DATE,
+        "demo_end": settings.DEMO_END_DATE,
         "demo_currency": DEMO_CURRENCY,
         "money": format_money,
         "story_date": story_date,
@@ -73,7 +70,7 @@ def _base_context(request: Request) -> dict[str, Any]:
     }
 
 
-def _page(
+def render_page(
     request: Request,
     *,
     example: str | None = None,
@@ -93,23 +90,26 @@ def _page(
     window_end: str | None = None,
     preserve_step: int | None = None,
 ) -> HTMLResponse:
-    from app.main import (
-        RECEIPT_DATA_PATH,
-        SAMPLES_DIR,
-        SEED_DIR,
-        _parse_window,
-        _safe_summary,
-    )
+    """Render the visitor page for this request.
 
-    start, end = _parse_window(window_start, window_end)
+    Story: gather the catalog, the live receipt, and spending, then paint the page.
+    Steps:
+        1. Normalize the window and remember a new live import.
+        2. Load the catalog, summary, live panel, and spending contrast.
+        3. Choose the stepper and scroll target.
+        4. Render the template and write cookies.
+    """
+    # Step 1: normalize the window and remember a new live import.
+    start, end = parse_window(window_start, window_end)
     sid = session_id(request)
     owned = owned_filenames(request)
     if live_meta:
         owned = remember_import(owned, str(live_meta.get("persistedFilename") or ""))
 
-    examples, live_imports = session_catalog(SEED_DIR, RECEIPT_DATA_PATH, owned)
+    # Step 2: load the catalog, summary, live panel, and spending contrast.
+    examples, live_imports = session_catalog(settings.SEED_DIR, settings.RECEIPT_DATA_PATH, owned)
     selected = get_example(examples, example, live_imports=live_imports)
-    summary, api_error = _safe_summary(start, end)
+    summary, api_error = safe_summary(start, end)
     api_ok = summary is not None and api_error is None
     panel_receipt, panel_example = _resolve_live_panel(live_receipt, selected, live_imports)
     contrast = _spending_contrast(
@@ -118,8 +118,9 @@ def _page(
         start=start,
         end=end,
         panel_receipt=panel_receipt,
-        seed_dir=SEED_DIR,
+        seed_dir=settings.SEED_DIR,
     )
+    # Step 3: choose the stepper and scroll target.
     if answer or qa_error:
         scroll_target = "ask-answer"
         flow_step = 3
@@ -149,6 +150,7 @@ def _page(
     if panel_receipt:
         read_summary = format_read_summary(line_item_count(panel_receipt), elapsed)
 
+    # Step 4: render the template and write cookies.
     response = templates.TemplateResponse(
         request,
         "index.html",
@@ -184,7 +186,7 @@ def _page(
             "read_summary": read_summary,
             "read_count": line_item_count(panel_receipt) if panel_receipt else 0,
             "read_seconds": elapsed,
-            "sample_ready": sample_pdf_path(SAMPLES_DIR).is_file(),
+            "sample_ready": sample_pdf_path(settings.SAMPLES_DIR).is_file(),
             "scroll_target": scroll_target,
             "flow_step": flow_step,
         },

@@ -44,11 +44,12 @@ They open a receipt, see a category on each line, and ask in plain language. The
 
 ```text
 demo/app/
-├── main.py                The visitor page
-├── receipt_answers.py     Totals from the receipts on the page
-├── receipt_export.py      CSV and Excel of those lines
-├── sample_receipt.py      The sample receipt, with a category on each line
-└── n8n_client.py          Sends the sample PDF to be read
+├── main.py                App wiring and route registration
+├── routes/                Sample download, live ingest, questions, exports
+├── domain/                Totals, questions, and the sample receipt
+├── export/                CSV and Excel of those lines
+├── panels/                Visitor page and the live receipt panel
+└── services/              Session, usage limits, and companion clients
 demo/seed/                 Fictional receipts already on the page
 demo/samples/              The sample PDF
 demo/tests/                Automated tests
