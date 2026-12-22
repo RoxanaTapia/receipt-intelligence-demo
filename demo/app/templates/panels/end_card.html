@@ -4,6 +4,9 @@
   <div class="export-actions" id="your-receipts">
     <a class="btn" href="{{ public_url('/export/receipts.xlsx') }}">Download as spreadsheet</a>
     <a class="btn-secondary" href="{{ public_url('/export/receipts.csv') }}">Download CSV</a>
-    <a class="btn-secondary" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3r5LJ7bPLsMMNRH2fcH9DkzDNTf8oA8XIg0NX9aNpoKezPGMN2Z2OTD-baqG9XoB5vfehzJnzt?gv=true" target="_blank" rel="noopener noreferrer">Book a call</a>
+  </div>
+  <div class="convert-cta">
+    <p class="convert-prompt">{{ copy.end_prompt }}</p>
+    <a class="btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3r5LJ7bPLsMMNRH2fcH9DkzDNTf8oA8XIg0NX9aNpoKezPGMN2Z2OTD-baqG9XoB5vfehzJnzt?gv=true" target="_blank" rel="noopener noreferrer">{{ copy.book_call }}</a>
   </div>
 </section>

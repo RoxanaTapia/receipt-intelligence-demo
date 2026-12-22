@@ -39,9 +39,22 @@ def test_home_uses_the_brand_mark_and_the_sample_limit(client) -> None:
     assert "apple-touch-icon.png" in html
     assert "fonts.googleapis.com" not in html
     assert "fonts.gstatic.com" not in html
-    assert "Corner Studio is a fictional studio of five people." in html
+    assert (
+        "No more typing up invoices. Upload receipts and invoices and get vendor, "
+        "date, line items and categories back as a clean table, with every total "
+        "checked in code."
+    ) in html
+    assert "No more typing up invoices." in html
     assert "sample data" in html
     assert "demo currency (DC)" in html
+    assert "receipt-tour-story.jpg" in html
+    assert "Every total is recalculated in code, so the numbers add up." in html
+    assert (
+        "During development I work with mock or anonymized files, keep model "
+        "training turned off on my tools, and review every change myself before it ships."
+    ) in html
+    assert "You get the full setup to run on your own server, with no vendor lock-in." in html
+    assert "Hosted AI API" in html
     icon = client.get("/demo-kit/favicon.svg")
     assert icon.status_code == 200
     assert b"#101E40" in icon.content
@@ -113,7 +126,7 @@ def test_ask_uses_visible_seeds_not_the_api(client, fake_api) -> None:
     assert 'class="answer-q"' in html
     assert "How much did I spend per category?" in html
     assert 'data-scroll="ask-answer"' in html
-    assert "Computed in Python from" in html
+    assert "Every total is recalculated in code, so the numbers add up." in html
     assert "Answered in" in html
     assert html.index("Ask about August") < html.index('class="answer-card"')
     assert 'id="flow-nav"' in html
@@ -168,6 +181,7 @@ def test_ingest_sample_one_click(client, fake_n8n, sample_id) -> None:
     assert 'data-scroll="live-ingest"' in html
     assert html.count('class="receipt-heading"') == 0
     assert "cat-chip" in html
+    assert 'class="table-scroll"' in html
     assert "DC demo data" not in html
     assert "25.00 DC" in html
     assert "15 Aug 2026" in html
@@ -213,6 +227,17 @@ def test_demo_css_includes_new_rules() -> None:
     assert ".scan-line" in DEMO_CSS
     assert "text-overflow: clip" in DEMO_CSS
     assert "font-size: 18px" in DEMO_CSS
+    assert "overflow-x: auto" in DEMO_CSS
+    assert "font-size: 16px" in DEMO_CSS
+    assert "padding: 8px 6px" in DEMO_CSS
+    assert "gap: calc(var(--space) * 2)" in DEMO_CSS
+    assert "padding: 20px 24px" in DEMO_CSS
+    assert "min-height: 44px" in DEMO_CSS
+    assert "--color-warning" in DEMO_CSS
+    assert "--shadow: 0 1px 2px" not in DEMO_CSS
+    assert "object-fit: cover" in DEMO_CSS
+    assert ".dk-exit {\n  display: inline-flex;" in DEMO_CSS
+    assert "max-width: 9.75rem" in DEMO_CSS
     assert ".answer-slot" in DEMO_CSS
     assert ".just-added" in DEMO_CSS
     assert "#live-ingest" in DEMO_CSS
@@ -423,6 +448,27 @@ def test_operator_page_offers_the_human_sample_name(client) -> None:
     assert "Extract receipt" in html
     assert "sample-supermarket-receipt.pdf" not in html
     assert 'data-operator="true"' in html
+
+
+def test_german_toggle_and_missing_de_route(client) -> None:
+    html = client.get("/?lang=de").text
+    assert 'lang="de"' in html
+    assert "Schluss mit dem Abtippen von Rechnungen." in html
+    assert "Portfolio-Demo · fiktives Unternehmen · Beispieldaten" in html
+    assert "Jede Summe wird im Code nachgerechnet, damit die Zahlen stimmen." in html
+    assert "Möchten Sie das für Ihren Ablauf?" not in html
+    german_ask = client.post(
+        "/ask",
+        data={"question": "How much did I spend on snacks in August?"},
+    ).text
+    assert 'lang="de"' in german_ask
+    assert "Möchten Sie das für Ihren Ablauf?" in german_ask
+    assert "Gespräch buchen" in german_ask
+    missing = client.get("/de", follow_redirects=False)
+    assert missing.status_code == 404
+    back = client.get("/?lang=en").text
+    assert 'lang="en"' in back
+    assert "No more typing up invoices." in back
 
 
 def test_visitor_post_cannot_open_the_upload(client) -> None:

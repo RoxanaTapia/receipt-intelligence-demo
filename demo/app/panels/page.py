@@ -16,6 +16,7 @@ from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
 from app import settings
+from app.domain.copy import LANG_COOKIE, page_copy, resolve_lang
 from app.domain.examples import ExampleReceipt, get_example, session_catalog
 from app.domain.money import DEMO_CURRENCY, format_money
 from app.domain.questions import SUGGESTED_QUESTIONS
@@ -52,11 +53,14 @@ def parse_posted_step(raw: str | int | None) -> int | None:
 
 
 def _base_context(request: Request) -> dict[str, Any]:
+    lang = resolve_lang(request)
     return {
         "request": request,
         "root_path": settings.ROOT_PATH,
         "public_url": settings.public_url,
         "operator": operator_session(request),
+        "lang": lang,
+        "copy": page_copy(lang),
         "demo_css": settings.DEMO_CSS,
         "demo_start": settings.DEMO_START_DATE,
         "demo_end": settings.DEMO_END_DATE,
@@ -192,6 +196,13 @@ def render_page(
         },
     )
     apply_session_cookies(response, sid, owned)
+    response.set_cookie(
+        LANG_COOKIE,
+        resolve_lang(request),
+        max_age=60 * 60 * 24 * 365,
+        samesite="lax",
+        path="/",
+    )
     if ingest_elapsed is not None:
         response.set_cookie(
             "demo_read_s",

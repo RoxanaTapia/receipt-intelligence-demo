@@ -1,6 +1,6 @@
 <section class="step-card" id="ask-panel">
   <h2>Ask about August</h2>
-  <p class="meta">Tap a question. The total is computed in Python from the lines on these receipts.</p>
+  <p class="meta">Tap a question. {{ copy.totals_checked }}</p>
   <form class="ask-form" id="ask-form" method="post" action="{{ public_url('/ask') }}">
     {% if selected %}
     <input type="hidden" name="example" value="{{ selected.id }}" />
@@ -62,7 +62,7 @@
       </ul>
       {% endif %}
       {% if case_answer and case_answer.line_count %}
-      <p class="computed-badge">Computed in Python from {{ case_answer.line_count }} {{ 'line' if case_answer.line_count == 1 else 'lines' }}</p>
+      <p class="computed-badge">{{ copy.totals_checked }}</p>
       {% endif %}
       {% if answer_source %}
       <p class="answer-source">{{ answer_source }}</p>

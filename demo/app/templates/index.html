@@ -1,8 +1,24 @@
 {% extends "base.html" %}
-{% block title %}Where did August go?{% endblock %}
+{% block title %}{{ copy.page_title }}{% endblock %}
 {% block content %}
-<h1>Where did August go?</h1>
-<p class="lede">Corner Studio is a fictional studio of five people. They want to know how much of August went to snacks. Every figure on this page is sample data, in demo currency (DC), not real money.</p>
+<section class="story-hero" aria-labelledby="story-title">
+  <div class="story-copy">
+    <p class="story-kicker">{{ copy.hero_kicker }}</p>
+    <h1 id="story-title">{{ copy.hero_title }}</h1>
+    <span class="story-rule" aria-hidden="true"></span>
+    <p class="lede">{{ copy.hero_lede }}</p>
+  </div>
+  <div class="story-frame">
+    <img
+      class="story-art"
+      src="{{ public_url('/static/img/receipt-tour-story.jpg') }}"
+      alt=""
+      width="1152"
+      height="864"
+    />
+  </div>
+</section>
+<p class="case-note">Where did August go? Corner Studio is a fictional studio. Every figure is sample data, in demo currency (DC).</p>
 
 {% if not examples %}
 <div class="banner warn">
@@ -31,6 +47,18 @@
 {% include "panels/end_card.html" %}
 {% endif %}
 </div>
+<section class="step-card tech-card" id="tech">
+  <h2>{{ copy.tech_heading }}</h2>
+  <ul class="tech-list">
+    <li>Python</li>
+    <li>FastAPI</li>
+    <li>n8n</li>
+    <li>Docker Compose</li>
+    <li>Hosted AI API</li>
+  </ul>
+  <p>{{ copy.trust }}</p>
+  <p>{{ copy.handoff }}</p>
+</section>
 <script>
   (function () {
     function reduced() {

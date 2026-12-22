@@ -44,7 +44,9 @@ def test_header_uses_the_wordmark_product_and_footer(client) -> None:
     assert "RoxanaTapia" in html
     assert 'class="dk-wordmark-dev">.dev' in html
     assert 'class="dk-product">Receipt Intelligence' in html
-    assert "Portfolio demo · fictional shops · demo currency (DC)" in html
+    assert "Portfolio demo · fictional business · sample data" in html
+    assert 'class="dk-exit"' in html
+    assert html.index('id="theme-toggle"') < html.index('id="demo-exit"')
     assert 'id="demo-exit" href="https://roxanatapia.dev/"' in html
     assert 'class="dk-exit-visitor">Back to portfolio</span>' in html
     assert 'class="dk-exit-ops">Log out</span>' in html
@@ -87,7 +89,15 @@ def test_end_card_book_a_call_opens_the_booking_page(client) -> None:
         },
     ).text
     assert 'id="end-card"' in html
-    assert f'<a class="btn-secondary" {BOOKING_LINK}>Book a call</a>' in html
+    assert f'<a class="btn" {BOOKING_LINK}>Book a call</a>' in html
+    end = html.split('id="end-card"', 1)[1].split("</section>", 1)[0]
+    assert "Want this for your workflow?" in end
+    assert end.index("Download as spreadsheet") < end.index("Download CSV")
+    assert end.index("Download CSV") < end.index("Want this for your workflow?")
+    assert end.index("Want this for your workflow?") < end.index("Book a call")
+    export = end.split('class="export-actions"', 1)[1].split('class="convert-cta"', 1)[0]
+    assert "Book a call" not in export
+    assert export.count("<a ") == 2
     assert html.count(BOOKING_LINK) == 2
     assert 'href="https://roxanatapia.dev/">Book a call</a>' not in html
     assert "Exit demo" not in html
@@ -143,6 +153,8 @@ def test_kit_uses_the_blush_navy_tokens(client) -> None:
     assert "--color-accent: #101E40;" in css
     assert "--color-cta: #101E40;" in css
     assert "--color-mark: #101E40;" in css
+    assert "--color-warning: #8A4B00;" in css
+    assert "--color-warning-bg: #FFF6E8;" in css
     assert "--color-eyebrow: #AA4A46;" in css
     assert ".dk-wordmark-dev {\n  color: var(--color-eyebrow);" in css
     assert "--color-bg: #FDF8F7;" in css
@@ -152,7 +164,7 @@ def test_kit_uses_the_blush_navy_tokens(client) -> None:
     assert "#0E1629" in init
     assert "#0E1A24" not in init
     assert ':root[data-theme="dark"] .dk-mark' in css
-    assert "filter: brightness(0) invert(1);" in css
+    assert "filter: brightness(0) invert(0.96);" in css
 
 
 def test_kit_fonts_are_same_origin(client) -> None:
