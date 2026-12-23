@@ -271,7 +271,7 @@ curl -sk -u demo:YOUR_PASSWORD https://YOUR_HOST/health
 curl -sk -o /dev/null -w "%{http_code}\n" -u demo:YOUR_PASSWORD https://YOUR_HOST/app/
 ```
 
-On a shared host, end-to-end HTTPS and the invite gate belong to the existing reverse proxy. The visitor path is `https://demo.example.com/`, then invite or login, then `/app`. Operators open the ingest workflow at `https://n8n.example.com/` after edge basic auth.
+On a shared host, end-to-end HTTPS and basic auth belong to the existing reverse proxy. The visitor path is `https://demo.example.com/`, then login, then `/app`. Operators open the ingest workflow at `https://n8n.example.com/` after edge basic auth.
 
 Before those proxy routes answer, confirm the backends from another container on `edge`:
 

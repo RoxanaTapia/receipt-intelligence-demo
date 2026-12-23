@@ -16,7 +16,7 @@ from fastapi import Request, Response
 
 SESSION_COOKIE = "demo_session"
 IMPORTS_COOKIE = "demo_live"
-COOKIE_MAX_AGE = 60 * 60 * 12  # one invite / Loom visit
+COOKIE_MAX_AGE = 60 * 60 * 12  # one visitor session
 _SAFE_SESSION = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
 _SAFE_FILE = re.compile(r"^[0-9A-Za-z._-]+\.json$")
 

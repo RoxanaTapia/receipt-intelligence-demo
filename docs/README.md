@@ -45,7 +45,7 @@ Two layers: the running services, then the steps that turn a PDF into a spend an
 
 ### Runtime
 
-The browser never talks to n8n. Caddy terminates HTTPS and the invite gate. The demo UX calls n8n and the API on the private Docker network. n8n writes categorized JSON to a shared volume; the API reads that same folder.
+The browser never talks to n8n. Caddy terminates HTTPS and edge basic auth. The demo UX calls n8n and the API on the private Docker network. n8n writes categorized JSON to a shared volume; the API reads that same folder.
 
 Deploy picture and sequence: [product/architecture.md](product/architecture.md).
 
