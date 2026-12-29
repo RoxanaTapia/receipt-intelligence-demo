@@ -67,6 +67,7 @@ def test_header_uses_the_wordmark_product_and_footer(client) -> None:
     assert tagline in footer
     assert footer.count("<a ") == 6
     assert 'href="https://github.com/RoxanaTapia"' in footer
+    assert 'href="https://www.upwork.com/freelancers/~0198a95f67e66da023"' in footer
     assert 'href="https://www.linkedin.com/in/roxana-tapia/"' in footer
     assert "Built by Roxana Tapia" not in footer
     assert "How it's built" not in footer
