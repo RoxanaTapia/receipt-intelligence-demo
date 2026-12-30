@@ -43,6 +43,7 @@ jobs:
 
       - name: Run tests
         id: tests
+        working-directory: ${{ github.workspace }}
         run: pytest
 
       - name: Write a plain-English summary
@@ -59,5 +60,5 @@ jobs:
           cat >> "$GITHUB_STEP_SUMMARY" <<EOF
           ## Automatic tests
 
-          ${result} The tests check the visitor demo: the page loads, a sample receipt opens, spending questions match the receipts on screen, spreadsheet downloads match that list, and one visitor cannot see another visitor's upload. Ruff checks Python style and formatting.
+          ${result} The tests in `tests/` check the visitor demo: the page loads, a sample receipt opens, spending questions match the receipts on screen, spreadsheet downloads match that list, and one visitor cannot see another visitor's upload. Ruff checks Python style and formatting.
           EOF

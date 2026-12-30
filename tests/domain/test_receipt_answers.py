@@ -12,7 +12,7 @@ from domain.sample_receipt import receipt_payload
 from domain.totals import category_totals
 from panels.live import format_read_summary
 
-SEED_DIR = Path(__file__).resolve().parents[1] / "seed"
+SEED_DIR = Path(__file__).resolve().parents[2] / "apps" / "demo" / "seed"
 
 
 class _Item:
