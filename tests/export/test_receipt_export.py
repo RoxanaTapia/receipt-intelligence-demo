@@ -19,7 +19,7 @@ from fastapi.testclient import TestClient
 from openpyxl import load_workbook
 from session.cookies import IMPORTS_COOKIE
 
-SEED_DIR = Path(__file__).resolve().parents[1] / "seed"
+SEED_DIR = Path(__file__).resolve().parents[2] / "apps" / "demo" / "seed"
 HEADER = [
     "date",
     "merchant",

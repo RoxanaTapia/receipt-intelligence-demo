@@ -13,7 +13,7 @@ from domain.sample import SAMPLE_ID
 from domain.sample_receipt import receipt_payload
 from fastapi.testclient import TestClient
 
-SEED_DIR = Path(__file__).resolve().parents[1] / "seed"
+SEED_DIR = Path(__file__).resolve().parents[1] / "apps" / "demo" / "seed"
 
 
 class FakeApi:

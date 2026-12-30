@@ -21,7 +21,7 @@ def test_wrong_bytes_are_rejected() -> None:
 
 
 def test_vendored_pdf_matches_allowlist_hash() -> None:
-    path = Path(__file__).resolve().parents[1] / "samples" / SAMPLE_FILENAME
+    path = Path(__file__).resolve().parents[2] / "apps" / "demo" / "samples" / SAMPLE_FILENAME
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     assert digest == SAMPLE_SHA256
     assert validate_demo_sample(SAMPLE_FILENAME, path.read_bytes()) is None
@@ -37,7 +37,8 @@ def test_sample_is_a_readable_supermarket_receipt() -> None:
 
 
 def test_generator_output_matches_allowlist_hash() -> None:
-    path = Path(__file__).resolve().parents[1] / "scripts" / "generate_sample_receipt.py"
+    demo = Path(__file__).resolve().parents[2] / "apps" / "demo"
+    path = demo / "scripts" / "generate_sample_receipt.py"
     spec = importlib.util.spec_from_file_location("generate_sample_receipt", path)
     assert spec is not None and spec.loader is not None
     mod = importlib.util.module_from_spec(spec)

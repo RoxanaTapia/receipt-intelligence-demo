@@ -55,7 +55,7 @@ apps/demo/session/         Visitor session cookies
 apps/demo/usage/           Hourly and daily demo limits
 apps/demo/seed/            Fictional receipts already on the page
 apps/demo/samples/         The sample PDF
-apps/demo/tests/           Automated tests
+tests/                     Automated tests
 deploy/                    Compose files for this page, the API, and n8n
 ```
 

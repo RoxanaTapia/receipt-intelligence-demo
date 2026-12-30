@@ -19,7 +19,7 @@ This repo is the visitor page and the Compose packaging for a receipt demo. A vi
 | [README.md](README.md) | Product overview and the live demo |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Operator deploy guide |
 | [apps/demo/](apps/demo/) | Visitor page, FastAPI and Jinja templates |
-| [apps/demo/tests/](apps/demo/tests/) | Automated tests for that page |
+| [tests/](tests/) | Automated tests for the visitor page |
 | [apps/demo/seed/](apps/demo/seed/) | Fictional receipts already on the page |
 | [deploy/](deploy/) | Docker Compose, Caddy overlays, and the seed script |
 | [docs/](docs/) | Architecture notes and the screenshot map |
@@ -38,12 +38,12 @@ From the repo root:
 
 ```bash
 pip install -r apps/demo/requirements-dev.txt
-python3 -m pytest apps/demo/tests
+python3 -m pytest tests
 ruff check
 ruff format --check
 ```
 
-GitHub Actions runs `ruff check`, `ruff format --check`, and pytest from `apps/demo/` on every pull request and on every push to main. The workflow also checks the vendored demo kit hash.
+GitHub Actions runs `ruff check`, `ruff format --check`, and pytest from the repo root on every pull request and on every push to main. The workflow also checks the vendored demo kit hash.
 
 ## For the agents
 

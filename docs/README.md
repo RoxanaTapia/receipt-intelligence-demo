@@ -16,6 +16,7 @@ This page is the map of the repository. The [root README](../README.md) is the p
 ├── AGENTS.md          Tests, layout, and review note
 ├── DEPLOYMENT.md      Self-host and VPS notes
 ├── apps/demo/         Visitor UI (FastAPI + Jinja)
+├── tests/             Automated tests for that page
 ├── deploy/            Docker, Compose, Caddy overlays
 ├── .cursor/           Coding and docs conventions
 └── docs/              You are here
