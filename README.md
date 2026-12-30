@@ -43,13 +43,12 @@ They open a receipt, see a category on each line, and ask in plain language. The
 ## 🗂️ Repo structure
 
 ```text
-apps/demo/app/
-├── main.py                App wiring and route registration
-├── routes/                Sample download, live ingest, questions, exports
-├── domain/                Totals, questions, and the sample receipt
-├── export/                CSV and Excel of those lines
-├── panels/                Visitor page and the live receipt panel
-└── services/              Session, usage limits, and companion clients
+apps/demo/app.py           App wiring and route registration
+apps/demo/routes/          Sample download, live ingest, questions, exports
+apps/demo/domain/          Totals, questions, and the sample receipt
+apps/demo/export/          CSV and Excel of those lines
+apps/demo/panels/          Visitor page and the live receipt panel
+apps/demo/services/        Session, usage limits, and companion clients
 apps/demo/seed/            Fictional receipts already on the page
 apps/demo/samples/         The sample PDF
 apps/demo/tests/           Automated tests

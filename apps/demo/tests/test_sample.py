@@ -6,8 +6,8 @@ import hashlib
 import importlib.util
 from pathlib import Path
 
-from app.domain.sample import SAMPLE_FILENAME, SAMPLE_SHA256, validate_demo_sample
-from app.domain.sample_receipt import ITEMS, MERCHANT, receipt_total
+from domain.sample import SAMPLE_FILENAME, SAMPLE_SHA256, validate_demo_sample
+from domain.sample_receipt import ITEMS, MERCHANT, receipt_total
 
 
 def test_empty_upload_is_rejected() -> None:

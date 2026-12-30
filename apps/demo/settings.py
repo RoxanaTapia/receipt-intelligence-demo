@@ -28,12 +28,12 @@ def _demo_kit_dir() -> Path:
         candidate = parent / "vendor" / "demo-kit"
         if (candidate / "VERSION").is_file():
             return candidate
-    return APP_DIR.parents[2] / "vendor" / "demo-kit"
+    return APP_DIR.parents[1] / "vendor" / "demo-kit"
 
 
 DEMO_KIT_DIR = _demo_kit_dir()
-SEED_DIR = Path(os.getenv("SEED_DIR", str(APP_DIR.parent / "seed")))
-SAMPLES_DIR = Path(os.getenv("SAMPLES_DIR", str(APP_DIR.parent / "samples")))
+SEED_DIR = Path(os.getenv("SEED_DIR", str(APP_DIR / "seed")))
+SAMPLES_DIR = Path(os.getenv("SAMPLES_DIR", str(APP_DIR / "samples")))
 RECEIPT_DATA_PATH = Path(os.getenv("RECEIPT_DATA_PATH", "/data/receipts"))
 API_BASE_URL = os.getenv("API_BASE_URL", "http://api:8000")
 N8N_INGEST_WEBHOOK_URL = os.getenv(

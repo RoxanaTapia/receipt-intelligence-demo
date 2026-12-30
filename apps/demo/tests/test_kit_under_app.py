@@ -9,11 +9,12 @@ from __future__ import annotations
 
 import importlib
 
+import app as main
 import pytest
-from app import main, settings
-from app.routes.helpers import home_redirect
-from app.services import clients
+import settings
 from fastapi.testclient import TestClient
+from routes.redirects import home_redirect
+from services import clients
 
 _GET_REDIRECTS = ("/ask", "/ingest", "/ingest-sample", "/live-import/delete")
 

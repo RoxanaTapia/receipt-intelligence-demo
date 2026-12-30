@@ -6,11 +6,13 @@ import sqlite3
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import app as main
 import pytest
-from app import main, settings
-from app.services import usage
-from app.services.ingest import N8nIngestError
-from app.services.usage import (
+import settings
+from fastapi.testclient import TestClient
+from services import usage
+from services.ingest import N8nIngestError
+from services.usage import (
     DEMO_AI_QUESTIONS_PER_DAY,
     DEMO_SAMPLE_READS_PER_DAY,
     LIMIT_MESSAGE,
@@ -19,7 +21,6 @@ from app.services.usage import (
     configured_limit,
     forwarded_client_ip,
 )
-from fastapi.testclient import TestClient
 
 _WINDOW = {"start": "2026-07-01", "end": "2026-08-31"}
 _REACHED = "This demo has reached its limit for now."

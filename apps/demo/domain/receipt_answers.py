@@ -16,8 +16,8 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import Any
 
-from app.domain.money import format_money
-from app.domain.questions import _MONTH_NAME
+from domain.money import format_money
+from domain.questions import _MONTH_NAME
 
 CATEGORIES = ("snacks", "household", "drinks", "food")
 _CATEGORY_ORDER = ("food", "drinks", "household", "snacks")
@@ -402,7 +402,7 @@ def _source_line(
     lang: str = "en",
 ) -> str:
     """Short card footer — one receipt, or the whole Your receipts count."""
-    from app.domain.copy import page_copy
+    from domain.copy import page_copy
 
     copy = page_copy(lang)
     if single or len(catalog) <= 1:
@@ -426,7 +426,7 @@ def _month_phrase(month_name: str | None, lang: str) -> str:
 def _per_category_answer(
     receipts: list[dict[str, Any]], month_name: str | None, lang: str = "en"
 ) -> str:
-    from app.domain.copy import category_label
+    from domain.copy import category_label
 
     totals: dict[str, float] = {}
     for receipt in receipts:
@@ -458,7 +458,7 @@ def _category_answer(
     single: bool,
     lang: str = "en",
 ) -> str:
-    from app.domain.copy import category_label, page_copy
+    from domain.copy import category_label, page_copy
 
     items: list[str] = []
     total = 0.0
@@ -596,7 +596,7 @@ def _ranked_item_answer(
     category: str | None,
     lang: str = "en",
 ) -> str:
-    from app.domain.copy import category_label
+    from domain.copy import category_label
 
     when = _month_phrase(month_name, lang)
     if not records:

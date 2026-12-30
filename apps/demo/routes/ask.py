@@ -12,18 +12,19 @@ from __future__ import annotations
 
 import time
 
+from domain.copy import page_copy, resolve_lang
+from domain.money import present_answer_text
+from domain.questions import prepare_question
+from domain.receipt_answers import case_view
 from fastapi import APIRouter, Form, Request
 from fastapi.responses import HTMLResponse
+from panels.page import render_page
+from services import clients
+from services.api import ApiError
+from services.usage import allow_model_question
 
-from app.domain.copy import page_copy, resolve_lang
-from app.domain.money import present_answer_text
-from app.domain.questions import prepare_question
-from app.domain.receipt_answers import case_view
-from app.panels.page import render_page
-from app.routes.helpers import parse_window, visible_receipts
-from app.services import clients
-from app.services.api import ApiError
-from app.services.usage import allow_model_question
+from routes.receipts import visible_receipts
+from routes.window import parse_window
 
 router = APIRouter()
 

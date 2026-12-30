@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from app.domain.questions import SUGGESTED_QUESTIONS
-from app.domain.sample_receipt import MERCHANT
-from app.panels.page import parse_posted_step
-from app.routes.helpers import parse_window
+from domain.questions import SUGGESTED_QUESTIONS
+from domain.sample_receipt import MERCHANT
+from panels.page import parse_posted_step
+from routes.window import parse_window
 
 
 def _step_class(html: str, step: int) -> str:
@@ -212,7 +212,7 @@ def test_live_selection_does_not_duplicate_main_receipt(client, fake_n8n) -> Non
 
 
 def test_demo_css_includes_new_rules() -> None:
-    from app.settings import DEMO_CSS
+    from settings import DEMO_CSS
 
     assert ".ask-chip" in DEMO_CSS
     assert ".sample-one-click" in DEMO_CSS

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from app.domain.examples import ExampleReceipt
+from domain.examples import ExampleReceipt
 
 
 def _resolve_live_panel(
@@ -47,7 +47,7 @@ def line_item_count(receipt: dict[str, Any] | None) -> int:
 
 def format_read_summary(item_count: int, seconds: float | None, lang: str = "en") -> str:
     """Short extract status: item count and the measured wait, to 0.1s."""
-    from app.domain.copy import page_copy
+    from domain.copy import page_copy
 
     copy = page_copy(lang)
     noun = copy["item_one"] if item_count == 1 else copy["item_many"]
@@ -58,7 +58,7 @@ def format_read_summary(item_count: int, seconds: float | None, lang: str = "en"
 
 def format_answer_time(seconds: float | None, lang: str = "en") -> str:
     """Live answer time, measured around the question, to 0.1s."""
-    from app.domain.copy import page_copy
+    from domain.copy import page_copy
 
     if seconds is None:
         return ""

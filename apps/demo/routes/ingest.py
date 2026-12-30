@@ -11,22 +11,19 @@ from __future__ import annotations
 
 import time
 
+from domain.copy import page_copy, resolve_lang
+from domain.sample import SAMPLE_ID, validate_demo_sample
 from fastapi import APIRouter, File, Form, Request, UploadFile
 from fastapi.responses import HTMLResponse
+from panels.page import parse_posted_step, render_page
+from services import clients
+from services.ingest import N8nIngestError
+from services.usage import allow_sample_read
 
-from app.domain.copy import page_copy, resolve_lang
-from app.domain.sample import SAMPLE_ID, validate_demo_sample
-from app.panels.page import parse_posted_step, render_page
-from app.routes.helpers import (
-    load_persisted_receipt,
-    operator_session,
-    parse_window,
-    safe_summary,
-    saved_sample,
-)
-from app.services import clients
-from app.services.ingest import N8nIngestError
-from app.services.usage import allow_sample_read
+from routes.operator import operator_session
+from routes.receipts import load_persisted_receipt, saved_sample
+from routes.summary import safe_summary
+from routes.window import parse_window
 
 router = APIRouter()
 

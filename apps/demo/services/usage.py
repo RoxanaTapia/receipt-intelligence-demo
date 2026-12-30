@@ -18,7 +18,7 @@ from pathlib import Path
 
 from fastapi import Request
 
-from app.services.session import session_id
+from services.session import session_id
 
 log = logging.getLogger(__name__)
 
@@ -127,7 +127,7 @@ def allow_sample_read(request: Request) -> bool:
 
 def usage_db_path() -> Path:
     """Database file beside the receipt JSON. The catalog only reads ``*.json``."""
-    from app import settings
+    import settings
 
     return settings.RECEIPT_DATA_PATH / _USAGE_DB_NAME
 

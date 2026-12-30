@@ -13,13 +13,12 @@ import mimetypes
 
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
-
-from app.routes.ask import router as ask_router
-from app.routes.export import router as export_router
-from app.routes.home import router as home_router
-from app.routes.ingest import router as ingest_router
-from app.routes.live_import import router as live_import_router
-from app.settings import APP_DIR, DEMO_KIT_DIR
+from routes.ask import router as ask_router
+from routes.export import router as export_router
+from routes.home import router as home_router
+from routes.ingest import router as ingest_router
+from routes.live_import import router as live_import_router
+from settings import APP_DIR, DEMO_KIT_DIR
 
 # Browsers accept these from the kit's @font-face rules.
 mimetypes.add_type("font/woff2", ".woff2", strict=True)
