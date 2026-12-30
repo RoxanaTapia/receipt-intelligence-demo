@@ -8,6 +8,7 @@ alwaysApply: false
 
 - Short sections. Use a list or a table when it is easier to scan.
 - Plain words. An emoji only when it helps someone scan, such as an issue title.
+- No em dashes.
 - Relative links, and only paths that exist. Link to a longer page instead of copying it.
 - The root README is for visitors. Operator steps stay in `DEPLOYMENT.md`. This guide stays in `AGENTS.md`.
 - Do not link companion repos that sit outside this public demo.

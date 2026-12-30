@@ -1,13 +1,25 @@
 Closes #
 
-## What changes
+## 🎯 Why
+
+- Why this change is needed.
+
+## 🛠️ What changed
 
 - One change, in a plain sentence.
 
-## How to try it
+## ⚠️ Behavior
 
-What to open or run, and what you should see.
+- What a visitor sees, or none.
 
-## Automated tests
+## 🚀 Deploy notes
 
-Which automated tests passed, in a sentence.
+- Path or rebuild notes, or none.
+
+## ✅ Checks
+
+- Which automated tests passed.
+
+## ⏭️ Later
+
+- What this pull request leaves for a later card, or none.

@@ -1,5 +1,5 @@
 # Build from the repo root so vendor/demo-kit is in the context:
-#   docker build -f apps/demo/Dockerfile .
+#   docker build -f deploy/Dockerfile .
 FROM python:3.12-slim
 
 WORKDIR /app

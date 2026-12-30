@@ -1,4 +1,4 @@
-# HTTPS reverse proxy overlay — run from the **repo root**:
+# HTTPS reverse proxy overlay. Run from the repo root:
 #
 #   docker compose --env-file .env -p receipt-intelligence-demo \
 #     -f deploy/docker-compose.yml -f deploy/docker-compose.caddy.yml up --build -d
