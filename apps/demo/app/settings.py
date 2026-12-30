@@ -28,7 +28,7 @@ def _demo_kit_dir() -> Path:
         candidate = parent / "vendor" / "demo-kit"
         if (candidate / "VERSION").is_file():
             return candidate
-    return APP_DIR.parents[1] / "vendor" / "demo-kit"
+    return APP_DIR.parents[2] / "vendor" / "demo-kit"
 
 
 DEMO_KIT_DIR = _demo_kit_dir()

@@ -4,7 +4,7 @@
 
 This page is the map of the repository. The [root README](../README.md) is the product overview. Start here when you want to know where code lives and how a receipt becomes an answer.
 
-> **Takeaway:** Visitor UX in `demo/`. Ops in `deploy/`.
+> **Takeaway:** Visitor UX in `apps/demo/`. Ops in `deploy/`.
 
 ---
 
@@ -15,7 +15,7 @@ This page is the map of the repository. The [root README](../README.md) is the p
 ├── README.md          Client overview and live demo
 ├── AGENTS.md          Tests, layout, and review note
 ├── DEPLOYMENT.md      Self-host and VPS notes
-├── demo/              Visitor UI (FastAPI + Jinja)
+├── apps/demo/         Visitor UI (FastAPI + Jinja)
 ├── deploy/            Docker, Compose, Caddy overlays
 ├── .cursor/           Coding and docs conventions
 └── docs/              You are here
@@ -25,12 +25,12 @@ This page is the map of the repository. The [root README](../README.md) is the p
 
 | Path | Open it for |
 |------|-------------|
-| [`demo/app/main.py`](../demo/app/main.py) | App wiring and route registration |
-| [`demo/app/routes/`](../demo/app/routes/) | Sample download, live ingest, spending context, Q&A form |
-| [`demo/app/services/ingest.py`](../demo/app/services/ingest.py) | UX → n8n ingest webhook (Compose network only) |
-| [`demo/app/services/api.py`](../demo/app/services/api.py) | UX → analytics and questions API |
-| [`demo/seed/`](../demo/seed/) | Fictional example receipts for the seeded path |
-| [`demo/samples/`](../demo/samples/) | Allowlisted PDF the visitor downloads and uploads |
+| [`apps/demo/app/main.py`](../apps/demo/app/main.py) | App wiring and route registration |
+| [`apps/demo/app/routes/`](../apps/demo/app/routes/) | Sample download, live ingest, spending context, Q&A form |
+| [`apps/demo/app/services/ingest.py`](../apps/demo/app/services/ingest.py) | UX → n8n ingest webhook (Compose network only) |
+| [`apps/demo/app/services/api.py`](../apps/demo/app/services/api.py) | UX → analytics and questions API |
+| [`apps/demo/seed/`](../apps/demo/seed/) | Fictional example receipts for the seeded path |
+| [`apps/demo/samples/`](../apps/demo/samples/) | Allowlisted PDF the visitor downloads and uploads |
 | [`deploy/`](../deploy/) | Compose stack. Shared-host Caddy follows the [ai-doc deploy pattern](https://github.com/RoxanaTapia/ai-doc-to-chat-pipeline/tree/main/deploy) |
 | [`docs/product/architecture.md`](product/architecture.md) | What runs on the VM |
 | [`docs/screenshots/`](screenshots/) | Before/after and storyboard frames for the visitor demo |
@@ -58,7 +58,7 @@ Deploy picture and sequence: [product/architecture.md](product/architecture.md).
 | Persist | shared volume | Canonical JSON. One store for writer and reader. |
 | Analytics | API | Totals by date and category. Deterministic. |
 | Answer | API | Route the question, then narrate those totals. |
-| Show | `demo/` | Categories, spending bars, and the reply. |
+| Show | `apps/demo/` | Categories, spending bars, and the reply. |
 
 The visitor overview is the [README](../README.md).
 
