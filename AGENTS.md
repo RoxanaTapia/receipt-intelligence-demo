@@ -18,9 +18,9 @@ This repo is the visitor page and the Compose packaging for a receipt demo. A vi
 |------|------------|
 | [README.md](README.md) | Product overview and the live demo |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Operator deploy guide |
-| [demo/](demo/) | Visitor page, FastAPI and Jinja templates |
-| [demo/tests/](demo/tests/) | Automated tests for that page |
-| [demo/seed/](demo/seed/) | Fictional receipts already on the page |
+| [apps/demo/](apps/demo/) | Visitor page, FastAPI and Jinja templates |
+| [apps/demo/tests/](apps/demo/tests/) | Automated tests for that page |
+| [apps/demo/seed/](apps/demo/seed/) | Fictional receipts already on the page |
 | [deploy/](deploy/) | Docker Compose, Caddy overlays, and the seed script |
 | [docs/](docs/) | Architecture notes and the screenshot map |
 | [vendor/demo-kit/](vendor/demo-kit/) | Shared header, tokens, fonts, and icons. CI checks the checksum. |
@@ -37,13 +37,13 @@ This repo is the visitor page and the Compose packaging for a receipt demo. A vi
 From the repo root:
 
 ```bash
-pip install -r demo/requirements-dev.txt
-python3 -m pytest demo/tests
+pip install -r apps/demo/requirements-dev.txt
+python3 -m pytest apps/demo/tests
 ruff check
 ruff format --check
 ```
 
-GitHub Actions runs `ruff check`, `ruff format --check`, and pytest from `demo/` on every pull request and on every push to main. The workflow also checks the vendored demo kit hash.
+GitHub Actions runs `ruff check`, `ruff format --check`, and pytest from `apps/demo/` on every pull request and on every push to main. The workflow also checks the vendored demo kit hash.
 
 ## For the agents
 

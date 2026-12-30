@@ -64,7 +64,7 @@ services:
       - n8n_data:/home/node/.n8n
       - ../data/receipts:/home/node/.n8n-files/receipts
       # Allowlisted demo PDFs for webhook ingest (same bytes visitors download from UX).
-      - ../demo/samples:/home/node/.n8n-files/samples:ro
+      - ../apps/demo/samples:/home/node/.n8n-files/samples:ro
     depends_on:
       api:
         condition: service_healthy
@@ -72,9 +72,9 @@ services:
   # Thin visitor UX (FastAPI + templates). Seed data: ./deploy/seed-demo-data.sh
   ux:
     build:
-      # Repo root so the image can copy vendor/demo-kit next to demo/.
+      # Repo root so the image can copy vendor/demo-kit next to apps/demo/.
       context: ..
-      dockerfile: demo/Dockerfile
+      dockerfile: apps/demo/Dockerfile
     restart: unless-stopped
     ports:
       - "${UX_PORT:-8080}:8080"

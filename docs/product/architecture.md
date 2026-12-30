@@ -50,7 +50,7 @@ flowchart TB
 | Piece | Role |
 |-------|------|
 | **Caddy** | HTTPS and edge basic auth. Only ports 80 and 443 face the internet. On a shared host this process may already run outside this repo (same pattern as [ai-doc-to-chat](https://github.com/RoxanaTapia/ai-doc-to-chat-pipeline)). |
-| **Demo UX** | Sample download, live ingest, spending context, questions. This repo, [`demo/`](../../demo/). |
+| **Demo UX** | Sample download, live ingest, spending context, questions. This repo, [`apps/demo/`](../../apps/demo/). |
 | **n8n** | Extract, categorize, validate, persist JSON. The browser never talks to it. |
 | **API** | Deterministic totals, then a narrated answer from those numbers. |
 | **Shared volume** | One store: n8n writes, the API reads. |

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Generate the allowlisted supermarket sample PDF (reportlab).
 
-Run from repo root or demo/:
+Run from repo root or apps/demo/:
 
-    python3 demo/scripts/generate_sample_receipt.py
+    python3 apps/demo/scripts/generate_sample_receipt.py
 
-Writes ``demo/samples/sample-supermarket-receipt.pdf`` with frozen metadata
+Writes ``apps/demo/samples/sample-supermarket-receipt.pdf`` with frozen metadata
 so the SHA-256 stays stable. Then copy the printed hash into
-``demo/app/domain/sample.py`` (``SAMPLE_SHA256``).
+``apps/demo/app/domain/sample.py`` (``SAMPLE_SHA256``).
 """
 
 from __future__ import annotations

@@ -135,7 +135,7 @@ def test_operator_header_ignores_an_explicit_no(client) -> None:
 
 def test_unsaved_theme_defaults_to_light() -> None:
     """No saved choice is light. A saved auto still follows the device."""
-    kit = Path(__file__).resolve().parents[2] / "vendor" / "demo-kit"
+    kit = Path(__file__).resolve().parents[3] / "vendor" / "demo-kit"
     init = (kit / "theme-init.js").read_text(encoding="utf-8")
     menu = (kit / "theme.js").read_text(encoding="utf-8")
 

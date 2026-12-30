@@ -223,7 +223,7 @@ Set `COMPOSE_PROJECT_NAME=receipt-intelligence-demo` in `.env` so you can omit `
 
 Then [check that it is up](#check-that-it-is-up).
 
-`demo/seed/` holds fictional merchants and items. Amounts are demo currency (DC). The page labels them that way. They are not EUR or USD. The analytics window defaults are `DEMO_START_DATE=2026-07-01` and `DEMO_END_DATE=2026-08-31`, which cover the seed dates and the live sample. See `demo/seed/README.md`.
+`apps/demo/seed/` holds fictional merchants and items. Amounts are demo currency (DC). The page labels them that way. They are not EUR or USD. The analytics window defaults are `DEMO_START_DATE=2026-07-01` and `DEMO_END_DATE=2026-08-31`, which cover the seed dates and the live sample. See `apps/demo/seed/README.md`.
 
 ### Live sample PDF
 
@@ -246,7 +246,7 @@ docker compose --env-file .env -p receipt-intelligence-demo \
 
 Expect JSON with `"ok": true` and `persistedFilename`. "Webhook not registered" means the workflow is not Active.
 
-Sample PDFs live in `demo/samples/` and are mounted into n8n. The ingest webhook is the workflow from [receipt-intelligence-n8n](https://github.com/RoxanaTapia/receipt-intelligence-n8n).
+Sample PDFs live in `apps/demo/samples/` and are mounted into n8n. The ingest webhook is the workflow from [receipt-intelligence-n8n](https://github.com/RoxanaTapia/receipt-intelligence-n8n).
 
 ## Check that it is up
 
@@ -324,7 +324,7 @@ docker compose --env-file .env -f deploy/docker-compose.yml up --build -d
 curl -s http://localhost:8000/health
 ```
 
-The page reads `demo/seed/` when those files are not on the shared volume yet. `./deploy/seed-demo-data.sh` copies them onto that volume so the API sees the same receipts.
+The page reads `apps/demo/seed/` when those files are not on the shared volume yet. `./deploy/seed-demo-data.sh` copies them onto that volume so the API sees the same receipts.
 
 To try Caddy locally, use the IP steps with `127.0.0.1` (self-signed) and the same two-file compose command.
 

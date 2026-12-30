@@ -4,7 +4,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SEED_DIR="$ROOT/demo/seed"
+SEED_DIR="$ROOT/apps/demo/seed"
 DEST="$ROOT/data/receipts"
 
 mkdir -p "$DEST"
@@ -26,7 +26,7 @@ for file in "$SEED_DIR"/2026-*.json; do
 done
 
 if [[ "$copied" -eq 0 ]]; then
-  echo "No seed receipt JSON found under demo/seed/" >&2
+  echo "No seed receipt JSON found under apps/demo/seed/" >&2
   exit 1
 fi
 

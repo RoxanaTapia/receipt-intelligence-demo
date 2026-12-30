@@ -371,7 +371,7 @@ def test_forwarded_for_uses_the_address_the_proxy_added() -> None:
 
 
 def test_documented_defaults_match_the_app() -> None:
-    root = Path(__file__).resolve().parents[2]
+    root = Path(__file__).resolve().parents[3]
     example = (root / ".env.example").read_text(encoding="utf-8")
     compose = (root / "deploy" / "docker-compose.yml").read_text(encoding="utf-8")
     deploy = (root / "DEPLOYMENT.md").read_text(encoding="utf-8")
