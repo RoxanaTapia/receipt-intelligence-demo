@@ -43,20 +43,40 @@ They open a receipt, see a category on each line, and ask in plain language. The
 ## 🗂️ Repo structure
 
 ```text
+README.md                  Product overview and the live demo
+CHANGELOG.md               Unreleased notes for the tidy work
+AGENTS.md                  Tests, layout, and review note
+DEPLOYMENT.md              Operator deploy guide
 apps/demo/app.py           App wiring and route registration
-apps/demo/routes/          Sample download, live ingest, questions, exports
-apps/demo/domain/          Totals, questions, and the sample receipt
-apps/demo/export/          CSV and Excel of those lines
-apps/demo/panels/          Visitor page and the live receipt panel
+apps/demo/settings.py      Paths, env knobs, and the URL prefix
 apps/demo/clients.py       Live API and ingest clients
 apps/demo/api/             Companion analytics and questions client
 apps/demo/ingest/          Sample ingest webhook client
 apps/demo/session/         Visitor session cookies
 apps/demo/usage/           Hourly and daily demo limits
+apps/demo/domain/          Catalog, totals, questions, and answers
+apps/demo/export/          CSV and Excel of those lines
+apps/demo/panels/          Visitor page and the live receipt panel
+apps/demo/routes/          Sample download, live ingest, questions, exports
+apps/demo/static/          Page CSS and images
+apps/demo/templates/       Jinja templates
 apps/demo/seed/            Fictional receipts already on the page
 apps/demo/samples/         The sample PDF
-tests/                     Automated tests
-deploy/                    Compose files for this page, the API, and n8n
+apps/demo/scripts/         Sample PDF generator
+apps/demo/requirements.txt App packages
+apps/demo/requirements-dev.txt Test and style packages
+tests/                     Automated tests, grouped to match the source
+deploy/Dockerfile          App image
+deploy/                    Compose files, Caddy overlays, and the seed script
+docs/                      Architecture notes and the screenshot map
+vendor/demo-kit/           Shared header, tokens, fonts, and icons
+data/receipts/             Runtime receipt JSON
+pytest.ini                 Pytest paths for the visitor tests
+pyproject.toml             Ruff settings
+LICENSE                    License
+.env.example               Env template
+.github/                   Tests workflow and issue and pull request forms
+.cursor/rules/             Short rules for the agents
 ```
 
 Under the hood: reading a PDF happens in [receipt-intelligence-n8n](https://github.com/RoxanaTapia/receipt-intelligence-n8n). The API that Compose builds beside this page lives in [receipt-intelligence-api](https://github.com/RoxanaTapia/receipt-intelligence-api). On this page, a question about the receipts you can see is answered in plain code. You can download those lines as CSV or Excel.
@@ -89,6 +109,13 @@ docker compose --env-file .env -f deploy/docker-compose.yml up --build -d
 
 The page is at [http://localhost:8080](http://localhost:8080).
 
+Automated tests, from the repo root:
+
+```bash
+pip install -r apps/demo/requirements-dev.txt
+python3 -m pytest tests
+```
+
 Questions about the receipts already on the page do not call hosted AI. Reading the sample PDF needs the workflow from [receipt-intelligence-n8n](https://github.com/RoxanaTapia/receipt-intelligence-n8n) active in n8n, and the key above. A new read of the sample, and a question asked when the page has no receipts, each pause when the hour or the day is used up. The page then asks you to try again later.
 
-[Running the stack](DEPLOYMENT.md) · [License](LICENSE)
+[Running the stack](DEPLOYMENT.md) · [Changelog](CHANGELOG.md) · [License](LICENSE)

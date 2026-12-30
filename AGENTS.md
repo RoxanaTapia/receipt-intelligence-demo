@@ -17,6 +17,7 @@ This repo is the visitor page and the Compose packaging for a receipt demo. A vi
 | Path | What it is |
 |------|------------|
 | [README.md](README.md) | Product overview and the live demo |
+| [CHANGELOG.md](CHANGELOG.md) | Unreleased notes for the tidy work |
 | [DEPLOYMENT.md](DEPLOYMENT.md) | Operator deploy guide |
 | [apps/demo/](apps/demo/) | Visitor page, FastAPI and Jinja templates |
 | [tests/](tests/) | Automated tests for the visitor page |
