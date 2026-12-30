@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from app import main
-from app.domain.sample_receipt import MERCHANT
-from app.services.session import IMPORTS_COOKIE, SESSION_COOKIE
+import app as main
+from domain.sample_receipt import MERCHANT
 from fastapi.testclient import TestClient
+from services.session import IMPORTS_COOKIE, SESSION_COOKIE
 
 
 def test_get_home_sets_session_cookie(client) -> None:

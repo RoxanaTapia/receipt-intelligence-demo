@@ -25,10 +25,10 @@ This page is the map of the repository. The [root README](../README.md) is the p
 
 | Path | Open it for |
 |------|-------------|
-| [`apps/demo/app/main.py`](../apps/demo/app/main.py) | App wiring and route registration |
-| [`apps/demo/app/routes/`](../apps/demo/app/routes/) | Sample download, live ingest, spending context, Q&A form |
-| [`apps/demo/app/services/ingest.py`](../apps/demo/app/services/ingest.py) | UX → n8n ingest webhook (Compose network only) |
-| [`apps/demo/app/services/api.py`](../apps/demo/app/services/api.py) | UX → analytics and questions API |
+| [`apps/demo/app.py`](../apps/demo/app.py) | App wiring and route registration |
+| [`apps/demo/routes/`](../apps/demo/routes/) | Sample download, live ingest, spending context, Q&A form |
+| [`apps/demo/services/ingest.py`](../apps/demo/services/ingest.py) | UX → n8n ingest webhook (Compose network only) |
+| [`apps/demo/services/api.py`](../apps/demo/services/api.py) | UX → analytics and questions API |
 | [`apps/demo/seed/`](../apps/demo/seed/) | Fictional example receipts for the seeded path |
 | [`apps/demo/samples/`](../apps/demo/samples/) | Allowlisted PDF the visitor downloads and uploads |
 | [`deploy/`](../deploy/) | Compose stack. Shared-host Caddy follows the [ai-doc deploy pattern](https://github.com/RoxanaTapia/ai-doc-to-chat-pipeline/tree/main/deploy) |

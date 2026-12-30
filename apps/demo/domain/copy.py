@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from fastapi import Request
 
-from app.domain.questions import SUGGESTED_QUESTIONS
+from domain.questions import SUGGESTED_QUESTIONS
 
 LANG_COOKIE = "demo_lang"
 SUPPORTED_LANGS = ("en", "de")

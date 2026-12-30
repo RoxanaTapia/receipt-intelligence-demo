@@ -9,18 +9,20 @@ Steps:
 
 from __future__ import annotations
 
+import settings
+from domain.examples import load_examples
 from fastapi import APIRouter, Form, Request
-
-from app import settings
-from app.domain.examples import load_examples
-from app.panels.page import render_page
-from app.routes.helpers import filename_from_live_id, home_redirect, parse_window
-from app.services.session import (
+from panels.page import render_page
+from services.session import (
     apply_session_cookies,
     forget_import,
     owned_filenames,
     session_id,
 )
+
+from routes.receipts import filename_from_live_id
+from routes.redirects import home_redirect
+from routes.window import parse_window
 
 router = APIRouter()
 

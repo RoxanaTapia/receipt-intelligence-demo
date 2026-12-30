@@ -9,12 +9,11 @@ Steps:
 
 from __future__ import annotations
 
+import settings
+from domain.sample import SAMPLE_FILENAME, sample_pdf_path
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
-
-from app import settings
-from app.domain.sample import SAMPLE_FILENAME, sample_pdf_path
-from app.panels.page import render_page
+from panels.page import render_page
 
 router = APIRouter()
 

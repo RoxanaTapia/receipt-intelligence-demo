@@ -11,74 +11,38 @@ from __future__ import annotations
 
 from typing import Any
 
+import settings
+from domain.copy import LANG_COOKIE, display_question, resolve_lang
+from domain.examples import get_example, session_catalog
+from domain.receipt_answers import CaseView, receipt_list_rows
+from domain.sample import sample_pdf_path
+from domain.spending import _spending_contrast
 from fastapi import Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
-
-from app import settings
-from app.domain.copy import (
-    LANG_COOKIE,
-    category_label,
-    display_question,
-    page_copy,
-    resolve_lang,
-    suggested_questions,
-)
-from app.domain.examples import ExampleReceipt, get_example, session_catalog
-from app.domain.money import DEMO_CURRENCY, format_money
-from app.domain.receipt_answers import CaseView, merchant_name, receipt_list_rows, story_date
-from app.domain.sample import SAMPLE_FILENAME, SAMPLE_ID, SAMPLE_VISITOR_NAME, sample_pdf_path
-from app.domain.sample_receipt import DATE as SAMPLE_DATE
-from app.domain.sample_receipt import MERCHANT as SAMPLE_MERCHANT
-from app.domain.spending import _spending_contrast
-from app.panels.live import (
-    _resolve_live_panel,
-    format_answer_time,
-    format_read_summary,
-    line_item_count,
-)
-from app.routes.helpers import operator_session, parse_window, safe_summary
-from app.services.session import (
+from routes.summary import safe_summary
+from routes.window import parse_window
+from services.session import (
     apply_session_cookies,
     owned_filenames,
     remember_import,
     session_id,
 )
 
+from panels.cards import august_cards
+from panels.context import base_context
+from panels.live import (
+    _resolve_live_panel,
+    format_answer_time,
+    format_read_summary,
+    line_item_count,
+)
+from panels.stepper import choose_flow_step, parse_posted_step
+
 templates = Jinja2Templates(directory=str(settings.APP_DIR / "templates"))
 
-
-def parse_posted_step(raw: str | int | None) -> int | None:
-    """Return 1, 2, or 3 when an extract form posted the stepper's current step."""
-    if raw is None:
-        return None
-    text = str(raw).strip()
-    if text not in {"1", "2", "3"}:
-        return None
-    return int(text)
-
-
-def _base_context(request: Request) -> dict[str, Any]:
-    lang = resolve_lang(request)
-    return {
-        "request": request,
-        "root_path": settings.ROOT_PATH,
-        "public_url": settings.public_url,
-        "operator": operator_session(request),
-        "lang": lang,
-        "copy": page_copy(lang),
-        "demo_css": settings.DEMO_CSS,
-        "demo_start": settings.DEMO_START_DATE,
-        "demo_end": settings.DEMO_END_DATE,
-        "demo_currency": DEMO_CURRENCY,
-        "money": format_money,
-        "story_date": lambda value: story_date(value, lang),
-        "category_label": lambda name: category_label(str(name or ""), lang),
-        "sample_id": SAMPLE_ID,
-        "sample_filename": SAMPLE_FILENAME,
-        "sample_visitor_name": SAMPLE_VISITOR_NAME,
-        "suggested_questions": suggested_questions(lang),
-    }
+# Keep the posted-step helper on this module so existing tests still import it here.
+__all__ = ["parse_posted_step", "render_page"]
 
 
 def render_page(
@@ -133,22 +97,13 @@ def render_page(
         seed_dir=settings.SEED_DIR,
     )
     # Step 3: choose the stepper and scroll target.
-    if answer or qa_error:
-        scroll_target = "ask-answer"
-        flow_step = 3
-    elif ingest_ok or panel_receipt:
-        scroll_target = "live-ingest" if ingest_ok else ""
-        flow_step = 2
-    else:
-        scroll_target = ""
-        flow_step = 1
-    # A second extract re-renders the page. Keep a later step the visitor
-    # already reached, and keep whatever they typed in the question box.
-    kept = parse_posted_step(preserve_step)
-    if kept is not None and kept > flow_step:
-        flow_step = kept
-        if kept >= 3:
-            scroll_target = ""
+    flow_step, scroll_target = choose_flow_step(
+        answer=answer,
+        qa_error=qa_error,
+        ingest_ok=ingest_ok,
+        panel_receipt=panel_receipt,
+        preserve_step=preserve_step,
+    )
 
     source = answer_source or ""
     elapsed = ingest_elapsed
@@ -167,10 +122,10 @@ def render_page(
         request,
         "index.html",
         {
-            **_base_context(request),
+            **base_context(request),
             "examples": examples,
             "live_imports": live_imports,
-            "august_cards": _august_cards(examples, live_imports, lang),
+            "august_cards": august_cards(examples, live_imports, lang),
             "your_receipts": receipt_list_rows(examples, live_imports),
             "selected": selected,
             "picked_example": bool(example),
@@ -222,55 +177,3 @@ def render_page(
             path="/",
         )
     return response
-
-
-def _august_cards(
-    examples: list[ExampleReceipt],
-    live_imports: list[ExampleReceipt],
-    lang: str = "en",
-) -> list[dict[str, Any]]:
-    """Three seeded receipts, then Green Basket Market marked new.
-
-    The new card is a label until this session reads the allowlisted sample.
-    """
-    seeded = [_seed_card(item, lang=lang) for item in examples]
-    fresh = next(
-        (item for item in live_imports if merchant_name(item.receipt) == SAMPLE_MERCHANT),
-        None,
-    )
-    if fresh is not None:
-        new_card = _seed_card(fresh, is_new=True, read=True, lang=lang)
-    else:
-        new_card = {
-            "merchant": SAMPLE_MERCHANT,
-            "when": story_date(SAMPLE_DATE, lang),
-            "total_label": "",
-            "is_new": True,
-            "read": False,
-        }
-    others = [
-        _seed_card(item, is_new=True, read=True, lang=lang)
-        for item in live_imports
-        if merchant_name(item.receipt) != SAMPLE_MERCHANT
-    ]
-    # The receipt you can read sits first, so a phone reaches it without a hunt.
-    return [new_card, *seeded, *others]
-
-
-def _seed_card(
-    item: ExampleReceipt, *, is_new: bool = False, read: bool = False, lang: str = "en"
-) -> dict[str, Any]:
-    receipt = item.receipt
-    total = receipt.get("total")
-    try:
-        total_label = format_money(float(total)) if total is not None else ""
-    except (TypeError, ValueError):
-        total_label = ""
-    raw_date = str(receipt.get("date") or "")
-    return {
-        "merchant": merchant_name(receipt),
-        "when": story_date(raw_date, lang) if raw_date else "",
-        "total_label": total_label,
-        "is_new": is_new,
-        "read": read,
-    }

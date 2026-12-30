@@ -8,12 +8,14 @@ catches a regression that passes the prefix into FastAPI as root_path.
 from __future__ import annotations
 
 import importlib
+from pathlib import Path
 
+import app as main
 import pytest
-from app import main, settings
-from app.routes.helpers import home_redirect
-from app.services import clients
+import settings
 from fastapi.testclient import TestClient
+from routes.redirects import home_redirect
+from services import clients
 
 _GET_REDIRECTS = ("/ask", "/ingest", "/ingest-sample", "/live-import/delete")
 
@@ -76,3 +78,20 @@ def test_kit_and_static_files_load_under_the_app_prefix(client_under_app: TestCl
     assert "start=2026-07-01" in location
     assert "end=2026-08-31" in location
     assert "example=lumen" in location
+
+
+def test_container_layout_finds_kit_beside_app_dir(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The image copies vendor/demo-kit next to the app files, not above them."""
+    kit = tmp_path / "vendor" / "demo-kit"
+    kit.mkdir(parents=True)
+    (kit / "VERSION").write_text("3\n", encoding="utf-8")
+    monkeypatch.delenv("DEMO_KIT_DIR", raising=False)
+    assert settings._demo_kit_dir(tmp_path) == kit
+
+
+def test_missing_kit_raises_a_clear_error(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("DEMO_KIT_DIR", raising=False)
+    with pytest.raises(FileNotFoundError, match="Vendored demo kit not found"):
+        settings._demo_kit_dir(tmp_path)

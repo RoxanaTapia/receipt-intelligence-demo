@@ -8,9 +8,10 @@ Steps:
 
 from __future__ import annotations
 
-from app import settings
-from app.services.api import ReceiptApiClient
-from app.services.ingest import N8nIngestClient
+import settings
+
+from services.api import ReceiptApiClient
+from services.ingest import N8nIngestClient
 
 api = ReceiptApiClient(settings.API_BASE_URL)
 n8n = N8nIngestClient(settings.N8N_INGEST_WEBHOOK_URL)
