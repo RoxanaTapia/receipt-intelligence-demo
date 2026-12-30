@@ -14,4 +14,4 @@ Deploy notes for this series:
 
 - The image file is now `deploy/Dockerfile`. Build from the repo root with `docker build -f deploy/Dockerfile .`.
 - Compose still builds with context at the repo root.
-- On the server after the pull, remove the leftover untracked `demo/` folder, then run `docker compose --env-file .env -f deploy/docker-compose.yml up --build -d`.
+- On the server after the pull, remove the leftover untracked `demo/` folder, then rebuild with the command for that host. Shared host: [Seed, then start on edge](DEPLOYMENT.md#3-seed-then-start-on-edge), which uses `deploy/docker-compose.shared-edge.yml`. Solo host: [Seed and start with Caddy](DEPLOYMENT.md#4-seed-and-start-with-caddy), which uses `deploy/docker-compose.caddy.yml`.
