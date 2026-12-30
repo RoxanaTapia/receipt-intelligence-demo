@@ -3,7 +3,7 @@
 #
 # Visitor surface: demo UX under /app* (handle_path strips the prefix).
 # API stays at / for /health, /analytics/*, /questions, /docs.
-# Operator path: n8n under /n8n* — set N8N_PATH=/n8n and WEBHOOK_URL accordingly.
+# Operator path: n8n under /n8n*. Set N8N_PATH=/n8n and WEBHOOK_URL accordingly.
 
 {$SITE_ADDRESS} {
 	import /etc/caddy/caddy-basicauth.conf

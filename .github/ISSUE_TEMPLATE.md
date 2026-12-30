@@ -1,11 +1,19 @@
+## Goal
+
+The goal issue this work belongs to, if there is one.
+
+## Why
+
+Why this change is needed, in a few plain sentences.
+
 ## What
 
 What you want, in a few plain sentences.
 
-## Acceptance criteria
+## Done when
 
 - One result, as a plain bullet.
 
-## Out of scope
+## Links
 
-- What this change leaves as it is.
+Related issues or pull requests, or none.

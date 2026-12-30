@@ -10,4 +10,5 @@ alwaysApply: true
 - Roxana reviews and merges. Do not deploy.
 - Leave visitor behaviour as it is unless the issue asks for a behaviour change.
 - Leave `vendor/demo-kit/` as it is. CI checks its checksum.
-- Public writing uses plain words and real paths. No secrets, prices, or hostnames.
+- Public writing uses plain words and real paths. No secrets, prices, hostnames, or em dashes.
+- The app image file is `deploy/Dockerfile`. Compose builds it with context at the repo root.

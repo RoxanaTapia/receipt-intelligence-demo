@@ -1,4 +1,4 @@
-# Receipt Intelligence — local / VPS stack (n8n writer + API reader).
+# Receipt Intelligence local / VPS stack (n8n writer + API reader).
 # From repo root:
 #   cp .env.example .env   # set secrets
 #   docker compose --env-file .env -f deploy/docker-compose.yml up --build -d
@@ -36,7 +36,7 @@ services:
     image: docker.n8n.io/n8nio/n8n:2.27.4
     restart: unless-stopped
     ports:
-      # Host publish port only — keep container listen port at 5678 (N8N_PORT below).
+      # Host publish port only. Keep container listen port at 5678 (N8N_PORT below).
       - "${N8N_HOST_PORT:-5678}:5678"
     environment:
       N8N_HOST: ${N8N_HOST:-localhost}
@@ -56,7 +56,7 @@ services:
       N8N_BASIC_AUTH_USER: ${N8N_BASIC_AUTH_USER:-admin}
       N8N_BASIC_AUTH_PASSWORD: ${N8N_BASIC_AUTH_PASSWORD:?Set N8N_BASIC_AUTH_PASSWORD in .env}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-      # Compose DNS — not host.docker.internal
+      # Compose DNS, not host.docker.internal
       API_BASE_URL: ${API_BASE_URL:-http://api:8000}
       N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
       NODE_FUNCTION_ALLOW_BUILTIN: crypto
@@ -74,7 +74,7 @@ services:
     build:
       # Repo root so the image can copy vendor/demo-kit next to apps/demo/.
       context: ..
-      dockerfile: apps/demo/Dockerfile
+      dockerfile: deploy/Dockerfile
     restart: unless-stopped
     ports:
       - "${UX_PORT:-8080}:8080"
@@ -92,7 +92,7 @@ services:
       DEMO_SAMPLE_READS_PER_DAY: ${DEMO_SAMPLE_READS_PER_DAY:-40}
       # Empty when Caddy (or ai-doc) strips /app via handle_path.
       ROOT_PATH: ${UX_ROOT_PATH:-}
-      # Internal Compose DNS — not a public browser URL. Workflow must be Active.
+      # Internal Compose DNS, not a public browser URL. Workflow must be Active.
       N8N_INGEST_WEBHOOK_URL: ${N8N_INGEST_WEBHOOK_URL:-http://n8n:5678/webhook/receipt-demo-ingest}
     volumes:
       # RW so visitors can remove live imports and retry ingest (seeds are never deleted by UX).

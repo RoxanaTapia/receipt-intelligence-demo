@@ -16,7 +16,7 @@ openssl req -x509 -newkey rsa:2048 \
   -subj "/CN=${ip}" \
   -addext "subjectAltName=IP:${ip}"
 
-# Caddy reads key as non-root — must be world-readable.
+# Caddy reads the key as non-root, so it must be world-readable.
 chmod 644 "${out_dir}/key.pem" "${out_dir}/cert.pem"
 
 echo "Wrote ${out_dir}/cert.pem and ${out_dir}/key.pem for IP ${ip}."

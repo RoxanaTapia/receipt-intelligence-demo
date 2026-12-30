@@ -21,15 +21,15 @@ This repo is the visitor page and the Compose packaging for a receipt demo. A vi
 | [apps/demo/](apps/demo/) | Visitor page, FastAPI and Jinja templates |
 | [tests/](tests/) | Automated tests for the visitor page |
 | [apps/demo/seed/](apps/demo/seed/) | Fictional receipts already on the page |
-| [deploy/](deploy/) | Docker Compose, Caddy overlays, and the seed script |
+| [deploy/](deploy/) | App image, Docker Compose, Caddy overlays, and the seed script |
 | [docs/](docs/) | Architecture notes and the screenshot map |
 | [vendor/demo-kit/](vendor/demo-kit/) | Shared header, tokens, fonts, and icons. CI checks the checksum. |
 | [.env.example](.env.example) | Env template. Secrets stay out of git. |
 | [AGENTS.md](AGENTS.md) | This guide |
 | [.cursor/rules/](.cursor/rules/) | Short rules for the agents |
 | [.github/workflows/tests.yml](.github/workflows/tests.yml) | Runs the automated tests |
-| [.github/ISSUE_TEMPLATE.md](.github/ISSUE_TEMPLATE.md) | The short form for a new issue |
-| [.github/pull_request_template.md](.github/pull_request_template.md) | The short form for a pull request |
+| [.github/ISSUE_TEMPLATE.md](.github/ISSUE_TEMPLATE.md) | Goal, Why, What, Done when, and Links |
+| [.github/pull_request_template.md](.github/pull_request_template.md) | Why, What changed, Behavior, Deploy notes, Checks, Later |
 | [pyproject.toml](pyproject.toml) | Ruff settings for Python style |
 
 ## Tests
