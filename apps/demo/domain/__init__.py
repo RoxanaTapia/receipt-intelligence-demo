@@ -1,1 +1,1 @@
-"""Receipt catalog, money, spending, questions, and answers."""
+"""Receipt catalog, totals, item questions, money, spending, and answers."""

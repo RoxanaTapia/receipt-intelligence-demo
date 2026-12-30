@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import time
 
+import clients
+from api.client import ApiError
 from domain.copy import page_copy, resolve_lang
 from domain.money import present_answer_text
 from domain.questions import prepare_question
@@ -19,9 +21,7 @@ from domain.receipt_answers import case_view
 from fastapi import APIRouter, Form, Request
 from fastapi.responses import HTMLResponse
 from panels.page import render_page
-from services import clients
-from services.api import ApiError
-from services.usage import allow_model_question
+from usage.limits import allow_model_question
 
 from routes.receipts import visible_receipts
 from routes.window import parse_window

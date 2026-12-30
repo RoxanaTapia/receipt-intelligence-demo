@@ -10,14 +10,14 @@ from datetime import date
 from pathlib import Path
 
 import app as main
+import clients
 import settings
 from domain.examples import ExampleReceipt
 from domain.sample_receipt import ITEMS
 from export.receipts import guard_text, line_rows, render_csv, render_xlsx
 from fastapi.testclient import TestClient
 from openpyxl import load_workbook
-from services import clients
-from services.session import IMPORTS_COOKIE
+from session.cookies import IMPORTS_COOKIE
 
 SEED_DIR = Path(__file__).resolve().parents[1] / "seed"
 HEADER = [

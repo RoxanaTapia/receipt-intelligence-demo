@@ -48,7 +48,11 @@ apps/demo/routes/          Sample download, live ingest, questions, exports
 apps/demo/domain/          Totals, questions, and the sample receipt
 apps/demo/export/          CSV and Excel of those lines
 apps/demo/panels/          Visitor page and the live receipt panel
-apps/demo/services/        Session, usage limits, and companion clients
+apps/demo/clients.py       Live API and ingest clients
+apps/demo/api/             Companion analytics and questions client
+apps/demo/ingest/          Sample ingest webhook client
+apps/demo/session/         Visitor session cookies
+apps/demo/usage/           Hourly and daily demo limits
 apps/demo/seed/            Fictional receipts already on the page
 apps/demo/samples/         The sample PDF
 apps/demo/tests/           Automated tests

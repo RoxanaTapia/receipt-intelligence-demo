@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from services import clients
-from services.api import ApiError
+import clients
+from api.client import ApiError
 
 
 def safe_summary(start: str, end: str) -> tuple[dict[str, Any] | None, str | None]:

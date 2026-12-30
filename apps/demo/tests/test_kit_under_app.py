@@ -11,11 +11,11 @@ import importlib
 from pathlib import Path
 
 import app as main
+import clients
 import pytest
 import settings
 from fastapi.testclient import TestClient
 from routes.redirects import home_redirect
-from services import clients
 
 _GET_REDIRECTS = ("/ask", "/ingest", "/ingest-sample", "/live-import/delete")
 

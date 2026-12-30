@@ -6,12 +6,12 @@ import json
 from pathlib import Path
 
 import app as main
+import clients
 import pytest
 import settings
 from domain.sample import SAMPLE_ID
 from domain.sample_receipt import receipt_payload
 from fastapi.testclient import TestClient
-from services import clients
 
 SEED_DIR = Path(__file__).resolve().parents[1] / "seed"
 
