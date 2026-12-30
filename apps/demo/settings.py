@@ -15,20 +15,24 @@ from pathlib import Path
 APP_DIR = Path(__file__).resolve().parent
 
 
-def _demo_kit_dir() -> Path:
+def _demo_kit_dir(app_dir: Path | None = None) -> Path:
     """Locate the vendored kit without editing the hashed files.
 
     A local checkout keeps it at the repo root. The image copies that
-    same folder next to the app package.
+    same folder next to the app files.
     """
     override = os.getenv("DEMO_KIT_DIR")
     if override:
         return Path(override)
-    for parent in APP_DIR.parents:
+    root = APP_DIR if app_dir is None else app_dir
+    beside_app = root / "vendor" / "demo-kit"
+    if (beside_app / "VERSION").is_file():
+        return beside_app
+    for parent in root.parents:
         candidate = parent / "vendor" / "demo-kit"
         if (candidate / "VERSION").is_file():
             return candidate
-    return APP_DIR.parents[1] / "vendor" / "demo-kit"
+    raise FileNotFoundError(f"Vendored demo kit not found next to {root} or in a parent folder.")
 
 
 DEMO_KIT_DIR = _demo_kit_dir()
