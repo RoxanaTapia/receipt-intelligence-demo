@@ -13,7 +13,7 @@ import settings
 from domain.examples import load_examples
 from fastapi import APIRouter, Form, Request
 from panels.page import render_page
-from services.session import (
+from session.cookies import (
     apply_session_cookies,
     forget_import,
     owned_filenames,

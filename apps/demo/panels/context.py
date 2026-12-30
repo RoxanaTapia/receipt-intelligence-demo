@@ -5,9 +5,9 @@ from __future__ import annotations
 from typing import Any
 
 import settings
+from domain.catalog import story_date
 from domain.copy import category_label, page_copy, resolve_lang, suggested_questions
 from domain.money import DEMO_CURRENCY, format_money
-from domain.receipt_answers import story_date
 from domain.sample import SAMPLE_FILENAME, SAMPLE_ID, SAMPLE_VISITOR_NAME
 from fastapi import Request
 from routes.operator import operator_session

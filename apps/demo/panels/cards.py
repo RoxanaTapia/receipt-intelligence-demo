@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
+from domain.catalog import merchant_name, story_date
 from domain.examples import ExampleReceipt
 from domain.money import format_money
-from domain.receipt_answers import merchant_name, story_date
 from domain.sample_receipt import DATE as SAMPLE_DATE
 from domain.sample_receipt import MERCHANT as SAMPLE_MERCHANT
 

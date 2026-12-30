@@ -12,9 +12,10 @@ from __future__ import annotations
 from typing import Any
 
 import settings
+from domain.catalog import receipt_list_rows
 from domain.copy import LANG_COOKIE, display_question, resolve_lang
 from domain.examples import get_example, session_catalog
-from domain.receipt_answers import CaseView, receipt_list_rows
+from domain.receipt_answers import CaseView
 from domain.sample import sample_pdf_path
 from domain.spending import _spending_contrast
 from fastapi import Request
@@ -22,7 +23,7 @@ from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 from routes.summary import safe_summary
 from routes.window import parse_window
-from services.session import (
+from session.cookies import (
     apply_session_cookies,
     owned_filenames,
     remember_import,

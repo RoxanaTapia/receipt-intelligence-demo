@@ -13,13 +13,13 @@ from pathlib import Path
 from typing import Any
 
 import settings
+from domain.catalog import catalog_payloads
 from domain.examples import get_example, session_catalog
-from domain.receipt_answers import catalog_payloads
 from domain.sample_receipt import MERCHANT as SAMPLE_MERCHANT
 from export.receipts import LineRow, line_rows
 from fastapi import Request
 from panels.live import _resolve_live_panel
-from services.session import owned_filenames
+from session.cookies import owned_filenames
 
 
 def load_persisted_receipt(filename: str) -> dict[str, Any] | None:

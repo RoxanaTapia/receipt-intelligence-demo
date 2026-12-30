@@ -6,14 +6,10 @@ import json
 from pathlib import Path
 
 import pytest
-from domain.receipt_answers import (
-    answer_visible_question,
-    catalog_payloads,
-    category_totals,
-    receipt_list_rows,
-    short_date,
-)
+from domain.catalog import catalog_payloads, receipt_list_rows, short_date
+from domain.receipt_answers import answer_visible_question
 from domain.sample_receipt import receipt_payload
+from domain.totals import category_totals
 from panels.live import format_read_summary
 
 SEED_DIR = Path(__file__).resolve().parents[1] / "seed"

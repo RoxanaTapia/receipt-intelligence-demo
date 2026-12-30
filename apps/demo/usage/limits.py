@@ -17,8 +17,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from fastapi import Request
-
-from services.session import session_id
+from session.cookies import session_id
 
 log = logging.getLogger(__name__)
 

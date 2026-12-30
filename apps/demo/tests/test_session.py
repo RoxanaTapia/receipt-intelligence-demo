@@ -5,7 +5,7 @@ from __future__ import annotations
 import app as main
 from domain.sample_receipt import MERCHANT
 from fastapi.testclient import TestClient
-from services.session import IMPORTS_COOKIE, SESSION_COOKIE
+from session.cookies import IMPORTS_COOKIE, SESSION_COOKIE
 
 
 def test_get_home_sets_session_cookie(client) -> None:

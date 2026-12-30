@@ -10,9 +10,9 @@ import app as main
 import pytest
 import settings
 from fastapi.testclient import TestClient
-from services import usage
-from services.ingest import N8nIngestError
-from services.usage import (
+from ingest.client import N8nIngestError
+from usage import limits as usage
+from usage.limits import (
     DEMO_AI_QUESTIONS_PER_DAY,
     DEMO_SAMPLE_READS_PER_DAY,
     LIMIT_MESSAGE,
